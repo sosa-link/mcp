@@ -2,6 +2,8 @@
 
 Sosa Tools is a remote MCP server for calculators, converters, and developer utilities from [sosa.link](https://sosa.link/).
 
+![Sosa Tools](icon.svg)
+
 - Server URL: `https://sosa.link/mcp`
 - Transport: Streamable HTTP
 - Authentication: optional. The free tier needs no key. A paid `Authorization: Bearer` API key raises the limits.
@@ -9,6 +11,16 @@ Sosa Tools is a remote MCP server for calculators, converters, and developer uti
 - Registry name: `link.sosa/tools`
 
 The server runs on sosa.link. This repository is the public listing, connection notes, and `server.json` for MCP directories.
+
+## In this repository
+
+- [`server.json`](server.json) — Official MCP Registry record
+- [`mcp.json`](mcp.json) — Cursor connection config
+- [`openapi.json`](openapi.json) — OpenAPI 3.1 file for the REST API
+- [`tools.md`](tools.md) — the 102 API and MCP tools
+- [`examples.md`](examples.md) — REST request examples
+- [`llms.md`](llms.md) — notes for AI agents, with links to [llms.txt](https://sosa.link/llms.txt)
+- [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Connect
 
@@ -222,3 +234,5 @@ Health results are estimates, not medical advice.
 ## Registry metadata
 
 `server.json` in this repository is the Official MCP Registry record for `link.sosa/tools`.
+
+`glama.json` names the GitHub account that maintains this listing.
