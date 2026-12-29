@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "link.sosa/tools",
+  "title": "Sosa Tools",
+  "description": "Free calculators and converters: units, time zones, currency, loans, tax, health, JSON and more.",
+  "version": "1.4.1",
+  "websiteUrl": "https://sosa.link/developers",
+  "repository": {
+    "url": "https://github.com/sosa-link/mcp",
+    "source": "github",
+    "id": "1517277248"
+  },
+  "icons": [
+    {
+      "src": "https://sosa.link/assets/img/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sosa.link/mcp"
+    }
+  ]
+}
