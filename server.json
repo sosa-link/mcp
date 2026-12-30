@@ -3,7 +3,7 @@
   "name": "link.sosa/tools",
   "title": "Sosa Tools",
   "description": "Free calculators and converters: units, time zones, currency, loans, tax, health, JSON and more.",
-  "version": "1.4.1",
+  "version": "1.4.3",
   "websiteUrl": "https://sosa.link/developers",
   "repository": {
     "url": "https://github.com/sosa-link/mcp",

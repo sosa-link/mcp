@@ -29,6 +29,6 @@ curl "https://sosa.link/api/v1/convert_units?value=5&from=km&to=mi" \
   -H "Authorization: Bearer sosa_your_key_here"
 ```
 
-Every successful result includes a `tool_url` link to the same calculation on sosa.link. Please show that link with the result.
+Every successful result includes a `tool_url` link to the matching page on sosa.link, with the inputs filled in where the page supports it. Please show that link with the result.
 
 More detail: https://sosa.link/developers

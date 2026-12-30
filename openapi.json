@@ -2,8 +2,8 @@
     "openapi": "3.1.0",
     "info": {
         "title": "Sosa Tools API",
-        "version": "1.4.0",
-        "description": "JSON API for everyday conversions, calculators, text and developer tools. No key is needed for the free tier: 10 requests per minute and 100 requests per day per IP, shared with the MCP server. A paid Authorization Bearer key raises the limit to 600 requests per minute and 100000 requests per day. An invalid or unpaid key returns 401. Every response includes tool_url, a link to the same result on sosa.link. Please show it to users when you present a result.",
+        "version": "1.4.3",
+        "description": "JSON API for everyday conversions, calculators, text and developer tools. No key is needed for the free tier: 10 requests per minute and 100 requests per day per IP, shared with the MCP server. A paid Authorization Bearer key raises the limit to 600 requests per minute and 100000 requests per day. An invalid or unpaid key returns 401. Every result includes tool_url, a link to the matching sosa.link page, with the inputs filled in where the page supports it. Please show it to users when you present a result.",
         "contact": {
             "name": "sosa.link",
             "url": "https://sosa.link/contact"
@@ -29,7 +29,7 @@
             "get": {
                 "operationId": "convert_units",
                 "summary": "Unit Converter",
-                "description": "Convert a value between units of length, mass, temperature, volume, area, speed, time or data size. Returns the converted value. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert a value between units of length, mass, temperature, volume, area, speed, time or data size. Returns the converted value. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -135,7 +135,7 @@
             "post": {
                 "operationId": "convert_units_post",
                 "summary": "Unit Converter (JSON body)",
-                "description": "Convert a value between units of length, mass, temperature, volume, area, speed, time or data size. Returns the converted value. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert a value between units of length, mass, temperature, volume, area, speed, time or data size. Returns the converted value. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -238,7 +238,7 @@
             "get": {
                 "operationId": "convert_timezone",
                 "summary": "Timezone Converter",
-                "description": "Convert a date and time from one time zone to another, with daylight saving applied. Accepts IANA zones (Australia/Sydney), city names (London, New York), abbreviations (EST, PST, AEST, GMT, UTC) and offsets (UTC+5:30). Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert a date and time from one time zone to another, with daylight saving applied. Accepts IANA zones (Australia/Sydney), city names (London, New York), abbreviations (EST, PST, AEST, GMT, UTC) and offsets (UTC+5:30). The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -326,7 +326,7 @@
             "post": {
                 "operationId": "convert_timezone_post",
                 "summary": "Timezone Converter (JSON body)",
-                "description": "Convert a date and time from one time zone to another, with daylight saving applied. Accepts IANA zones (Australia/Sydney), city names (London, New York), abbreviations (EST, PST, AEST, GMT, UTC) and offsets (UTC+5:30). Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert a date and time from one time zone to another, with daylight saving applied. Accepts IANA zones (Australia/Sydney), city names (London, New York), abbreviations (EST, PST, AEST, GMT, UTC) and offsets (UTC+5:30). The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -415,7 +415,7 @@
             "get": {
                 "operationId": "convert_currency",
                 "summary": "Currency Calculator",
-                "description": "Convert an amount between world currencies using current exchange rates (updated hourly). Use ISO 4217 codes such as USD, EUR, GBP, AUD or JPY. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert an amount between world currencies using current exchange rates (updated hourly). Use ISO 4217 codes such as USD, EUR, GBP, AUD or JPY. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -515,7 +515,7 @@
             "post": {
                 "operationId": "convert_currency_post",
                 "summary": "Currency Calculator (JSON body)",
-                "description": "Convert an amount between world currencies using current exchange rates (updated hourly). Use ISO 4217 codes such as USD, EUR, GBP, AUD or JPY. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert an amount between world currencies using current exchange rates (updated hourly). Use ISO 4217 codes such as USD, EUR, GBP, AUD or JPY. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -617,7 +617,7 @@
             "get": {
                 "operationId": "hash_text",
                 "summary": "Hash Generator",
-                "description": "Hash text with MD5, SHA-1, SHA-256 or SHA-512 and return the hex digest. Use algorithm all to get every hash at once. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Hash text with MD5, SHA-1, SHA-256 or SHA-512 and return the hex digest. Use algorithm all to get every hash at once. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -702,7 +702,7 @@
             "post": {
                 "operationId": "hash_text_post",
                 "summary": "Hash Generator (JSON body)",
-                "description": "Hash text with MD5, SHA-1, SHA-256 or SHA-512 and return the hex digest. Use algorithm all to get every hash at once. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Hash text with MD5, SHA-1, SHA-256 or SHA-512 and return the hex digest. Use algorithm all to get every hash at once. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -792,7 +792,7 @@
             "get": {
                 "operationId": "base64",
                 "summary": "Base64 Encoder / Decoder",
-                "description": "Encode text to Base64 or decode Base64 back to text. Supports the URL-safe alphabet. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Encode text to Base64 or decode Base64 back to text. Supports the URL-safe alphabet. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -884,7 +884,7 @@
             "post": {
                 "operationId": "base64_post",
                 "summary": "Base64 Encoder / Decoder (JSON body)",
-                "description": "Encode text to Base64 or decode Base64 back to text. Supports the URL-safe alphabet. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Encode text to Base64 or decode Base64 back to text. Supports the URL-safe alphabet. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -976,7 +976,7 @@
             "get": {
                 "operationId": "url_encode",
                 "summary": "URL Encoder / Decoder",
-                "description": "Percent-encode text for use in a URL, or decode a percent-encoded string. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Percent-encode text for use in a URL, or decode a percent-encoded string. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -1068,7 +1068,7 @@
             "post": {
                 "operationId": "url_encode_post",
                 "summary": "URL Encoder / Decoder (JSON body)",
-                "description": "Percent-encode text for use in a URL, or decode a percent-encoded string. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Percent-encode text for use in a URL, or decode a percent-encoded string. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -1160,7 +1160,7 @@
             "get": {
                 "operationId": "generate_uuid",
                 "summary": "UUID Generator",
-                "description": "Generate random version 4 UUIDs (GUIDs). Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Generate random version 4 UUIDs (GUIDs). The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -1240,7 +1240,7 @@
             "post": {
                 "operationId": "generate_uuid_post",
                 "summary": "UUID Generator (JSON body)",
-                "description": "Generate random version 4 UUIDs (GUIDs). Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Generate random version 4 UUIDs (GUIDs). The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -1322,7 +1322,7 @@
             "get": {
                 "operationId": "generate_password",
                 "summary": "Password Generator",
-                "description": "Generate strong random passwords from a cryptographically secure source, with a strength estimate. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Generate strong random passwords from a cryptographically secure source, with a strength estimate. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Generators"
                 ],
@@ -1454,7 +1454,7 @@
             "post": {
                 "operationId": "generate_password_post",
                 "summary": "Password Generator (JSON body)",
-                "description": "Generate strong random passwords from a cryptographically secure source, with a strength estimate. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Generate strong random passwords from a cryptographically secure source, with a strength estimate. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Generators"
                 ],
@@ -1563,7 +1563,7 @@
             "get": {
                 "operationId": "unix_timestamp",
                 "summary": "Unix Timestamp Converter",
-                "description": "Convert a Unix timestamp to a readable date, or a date to a Unix timestamp. With no input it returns the current time. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert a Unix timestamp to a readable date, or a date to a Unix timestamp. With no input it returns the current time. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -1666,7 +1666,7 @@
             "post": {
                 "operationId": "unix_timestamp_post",
                 "summary": "Unix Timestamp Converter (JSON body)",
-                "description": "Convert a Unix timestamp to a readable date, or a date to a Unix timestamp. With no input it returns the current time. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert a Unix timestamp to a readable date, or a date to a Unix timestamp. With no input it returns the current time. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -1760,8 +1760,8 @@
         "/v1/number_base": {
             "get": {
                 "operationId": "number_base",
-                "summary": "Number Base Converter",
-                "description": "Convert whole numbers of any size between binary, octal, decimal, hexadecimal and other bases from 2 to 36. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Binary, Decimal and Hex Converter",
+                "description": "Convert whole numbers of any size between binary, octal, decimal, hexadecimal and other bases from 2 to 36. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -1850,8 +1850,8 @@
             },
             "post": {
                 "operationId": "number_base_post",
-                "summary": "Number Base Converter (JSON body)",
-                "description": "Convert whole numbers of any size between binary, octal, decimal, hexadecimal and other bases from 2 to 36. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Binary, Decimal and Hex Converter (JSON body)",
+                "description": "Convert whole numbers of any size between binary, octal, decimal, hexadecimal and other bases from 2 to 36. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -1941,7 +1941,7 @@
             "get": {
                 "operationId": "format_json",
                 "summary": "JSON Formatter",
-                "description": "Pretty-print, minify or validate JSON. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Pretty-print, minify or validate JSON. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -2038,7 +2038,7 @@
             "post": {
                 "operationId": "format_json_post",
                 "summary": "JSON Formatter (JSON body)",
-                "description": "Pretty-print, minify or validate JSON. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Pretty-print, minify or validate JSON. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -2135,7 +2135,7 @@
             "get": {
                 "operationId": "word_count",
                 "summary": "Word Counter",
-                "description": "Count words, characters, characters without spaces, sentences, paragraphs and lines, and estimate reading and speaking time. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Count words, characters, characters without spaces, sentences, paragraphs and lines, and estimate reading and speaking time. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Text and content"
                 ],
@@ -2215,7 +2215,7 @@
             "post": {
                 "operationId": "word_count_post",
                 "summary": "Word Counter (JSON body)",
-                "description": "Count words, characters, characters without spaces, sentences, paragraphs and lines, and estimate reading and speaking time. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Count words, characters, characters without spaces, sentences, paragraphs and lines, and estimate reading and speaking time. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Text and content"
                 ],
@@ -2300,7 +2300,7 @@
             "get": {
                 "operationId": "case_convert",
                 "summary": "Case Converter",
-                "description": "Convert text to upper, lower, title, sentence, camel, snake, kebab or pascal case. Leave case out to get every style. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert text to upper, lower, title, sentence, camel, snake, kebab or pascal case. Leave case out to get every style. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Text and content"
                 ],
@@ -2387,7 +2387,7 @@
             "post": {
                 "operationId": "case_convert_post",
                 "summary": "Case Converter (JSON body)",
-                "description": "Convert text to upper, lower, title, sentence, camel, snake, kebab or pascal case. Leave case out to get every style. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert text to upper, lower, title, sentence, camel, snake, kebab or pascal case. Leave case out to get every style. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Text and content"
                 ],
@@ -2479,7 +2479,7 @@
             "get": {
                 "operationId": "slugify",
                 "summary": "Slug Generator",
-                "description": "Turn a title or phrase into a clean URL slug, with accents converted to plain letters. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Turn a title or phrase into a clean URL slug, with accents converted to plain letters. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Text and content"
                 ],
@@ -2582,7 +2582,7 @@
             "post": {
                 "operationId": "slugify_post",
                 "summary": "Slug Generator (JSON body)",
-                "description": "Turn a title or phrase into a clean URL slug, with accents converted to plain letters. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Turn a title or phrase into a clean URL slug, with accents converted to plain letters. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Text and content"
                 ],
@@ -2679,8 +2679,8 @@
         "/v1/roman_numerals": {
             "get": {
                 "operationId": "roman_numerals",
-                "summary": "Roman Numerals",
-                "description": "Convert a number from 1 to 3999 to Roman numerals, or Roman numerals back to a number. The direction is detected from the input. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Roman Numeral Converter",
+                "description": "Convert a number from 1 to 3999 to Roman numerals, or Roman numerals back to a number. The direction is detected from the input. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -2747,8 +2747,8 @@
             },
             "post": {
                 "operationId": "roman_numerals_post",
-                "summary": "Roman Numerals (JSON body)",
-                "description": "Convert a number from 1 to 3999 to Roman numerals, or Roman numerals back to a number. The direction is detected from the input. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Roman Numeral Converter (JSON body)",
+                "description": "Convert a number from 1 to 3999 to Roman numerals, or Roman numerals back to a number. The direction is detected from the input. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -2825,8 +2825,8 @@
         "/v1/number_to_words": {
             "get": {
                 "operationId": "number_to_words",
-                "summary": "Number to Text Converter",
-                "description": "Write a number in English words, for example 1250 becomes one thousand two hundred fifty. Handles negatives, decimals and numbers up to 33 digits. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Number to Words Converter",
+                "description": "Write a number in English words, for example 1250 becomes one thousand two hundred fifty. Handles negatives, decimals and numbers up to 33 digits. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -2903,8 +2903,8 @@
             },
             "post": {
                 "operationId": "number_to_words_post",
-                "summary": "Number to Text Converter (JSON body)",
-                "description": "Write a number in English words, for example 1250 becomes one thousand two hundred fifty. Handles negatives, decimals and numbers up to 33 digits. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Number to Words Converter (JSON body)",
+                "description": "Write a number in English words, for example 1250 becomes one thousand two hundred fifty. Handles negatives, decimals and numbers up to 33 digits. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -2986,8 +2986,8 @@
         "/v1/morse_code": {
             "get": {
                 "operationId": "morse_code",
-                "summary": "Morse Code",
-                "description": "Encode text to international Morse code or decode Morse code to text. Letters are separated by spaces and words by a slash. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Morse Code Translator",
+                "description": "Encode text to international Morse code or decode Morse code to text. Letters are separated by spaces and words by a slash. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -3069,8 +3069,8 @@
             },
             "post": {
                 "operationId": "morse_code_post",
-                "summary": "Morse Code (JSON body)",
-                "description": "Encode text to international Morse code or decode Morse code to text. Letters are separated by spaces and words by a slash. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Morse Code Translator (JSON body)",
+                "description": "Encode text to international Morse code or decode Morse code to text. Letters are separated by spaces and words by a slash. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -3158,7 +3158,7 @@
             "get": {
                 "operationId": "percentage",
                 "summary": "Percentage Calculator",
-                "description": "Percentage maths: x% of y, x is what percent of y, percentage change from x to y, or y increased or decreased by x%. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Percentage maths: x% of y, x is what percent of y, percentage change from x to y, or y increased or decreased by x%. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Calculators"
                 ],
@@ -3250,7 +3250,7 @@
             "post": {
                 "operationId": "percentage_post",
                 "summary": "Percentage Calculator (JSON body)",
-                "description": "Percentage maths: x% of y, x is what percent of y, percentage change from x to y, or y increased or decreased by x%. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Percentage maths: x% of y, x is what percent of y, percentage change from x to y, or y increased or decreased by x%. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Calculators"
                 ],
@@ -3344,7 +3344,7 @@
             "get": {
                 "operationId": "date_difference",
                 "summary": "Date Difference Calculator",
-                "description": "Count the days, weeks, months, years and business days (Monday to Friday) between two dates. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Count the days, weeks, months, years and business days (Monday to Friday) between two dates. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Calculators"
                 ],
@@ -3432,7 +3432,7 @@
             "post": {
                 "operationId": "date_difference_post",
                 "summary": "Date Difference Calculator (JSON body)",
-                "description": "Count the days, weeks, months, years and business days (Monday to Friday) between two dates. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Count the days, weeks, months, years and business days (Monday to Friday) between two dates. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Calculators"
                 ],
@@ -3520,7 +3520,7 @@
             "get": {
                 "operationId": "loan_payment",
                 "summary": "Loan Repayment Calculator",
-                "description": "Work out the regular repayment, total paid and total interest for a loan or mortgage with a fixed interest rate. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Work out the regular repayment, total paid and total interest for a loan or mortgage with a fixed interest rate. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -3650,7 +3650,7 @@
             "post": {
                 "operationId": "loan_payment_post",
                 "summary": "Loan Repayment Calculator (JSON body)",
-                "description": "Work out the regular repayment, total paid and total interest for a loan or mortgage with a fixed interest rate. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Work out the regular repayment, total paid and total interest for a loan or mortgage with a fixed interest rate. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -3766,7 +3766,7 @@
             "get": {
                 "operationId": "compound_interest",
                 "summary": "Compound Interest Calculator",
-                "description": "Grow savings with compound interest and optional regular monthly deposits. Returns the final balance, total deposits, total interest and a year-by-year table. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Grow savings with compound interest and optional regular monthly deposits. Returns the final balance, total deposits, total interest and a year-by-year table. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -3886,7 +3886,7 @@
             "post": {
                 "operationId": "compound_interest_post",
                 "summary": "Compound Interest Calculator (JSON body)",
-                "description": "Grow savings with compound interest and optional regular monthly deposits. Returns the final balance, total deposits, total interest and a year-by-year table. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Grow savings with compound interest and optional regular monthly deposits. Returns the final balance, total deposits, total interest and a year-by-year table. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -3998,7 +3998,7 @@
             "get": {
                 "operationId": "bmi",
                 "summary": "BMI Calculator",
-                "description": "Calculate body mass index (BMI) from weight and height, with the WHO adult category and the healthy weight range for that height. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Calculate body mass index (BMI) from weight and height, with the WHO adult category and the healthy weight range for that height. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -4090,7 +4090,7 @@
             "post": {
                 "operationId": "bmi_post",
                 "summary": "BMI Calculator (JSON body)",
-                "description": "Calculate body mass index (BMI) from weight and height, with the WHO adult category and the healthy weight range for that height. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Calculate body mass index (BMI) from weight and height, with the WHO adult category and the healthy weight range for that height. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -4183,7 +4183,7 @@
             "get": {
                 "operationId": "color_convert",
                 "summary": "Color Picker",
-                "description": "Convert a color between HEX, RGB, HSL, HSV and CMYK. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert a color between HEX, RGB, HSL, HSV and CMYK. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Image and design"
                 ],
@@ -4251,7 +4251,7 @@
             "post": {
                 "operationId": "color_convert_post",
                 "summary": "Color Picker (JSON body)",
-                "description": "Convert a color between HEX, RGB, HSL, HSV and CMYK. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert a color between HEX, RGB, HSL, HSV and CMYK. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Image and design"
                 ],
@@ -4328,8 +4328,8 @@
         "/v1/contrast_ratio": {
             "get": {
                 "operationId": "contrast_ratio",
-                "summary": "Contrast Checker",
-                "description": "Check the WCAG 2 contrast ratio between a text color and a background color, with AA and AAA pass results for normal and large text. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Color Contrast Checker",
+                "description": "Check the WCAG 2 contrast ratio between a text color and a background color, with AA and AAA pass results for normal and large text. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Image and design"
                 ],
@@ -4406,8 +4406,8 @@
             },
             "post": {
                 "operationId": "contrast_ratio_post",
-                "summary": "Contrast Checker (JSON body)",
-                "description": "Check the WCAG 2 contrast ratio between a text color and a background color, with AA and AAA pass results for normal and large text. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Color Contrast Checker (JSON body)",
+                "description": "Check the WCAG 2 contrast ratio between a text color and a background color, with AA and AAA pass results for normal and large text. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Image and design"
                 ],
@@ -4491,7 +4491,7 @@
             "get": {
                 "operationId": "ipv4_subnet",
                 "summary": "IPv4 Subnet Calculator",
-                "description": "Parse an IPv4 address and CIDR prefix and return the mask, network, broadcast, host range, host count and address type. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Parse an IPv4 address and CIDR prefix and return the mask, network, broadcast, host range, host count and address type. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -4570,7 +4570,7 @@
             "post": {
                 "operationId": "ipv4_subnet_post",
                 "summary": "IPv4 Subnet Calculator (JSON body)",
-                "description": "Parse an IPv4 address and CIDR prefix and return the mask, network, broadcast, host range, host count and address type. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Parse an IPv4 address and CIDR prefix and return the mask, network, broadcast, host range, host count and address type. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -4654,7 +4654,7 @@
             "get": {
                 "operationId": "chmod",
                 "summary": "chmod Calculator",
-                "description": "Convert Unix owner, group and other permissions between octal and symbolic form, and return a chmod command for the usual nine bits. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert Unix owner, group and other permissions between octal and symbolic form, and return a chmod command for the usual nine bits. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -4743,7 +4743,7 @@
             "post": {
                 "operationId": "chmod_post",
                 "summary": "chmod Calculator (JSON body)",
-                "description": "Convert Unix owner, group and other permissions between octal and symbolic form, and return a chmod command for the usual nine bits. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert Unix owner, group and other permissions between octal and symbolic form, and return a chmod command for the usual nine bits. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -4828,8 +4828,8 @@
         "/v1/cron_explain": {
             "get": {
                 "operationId": "cron_explain",
-                "summary": "Crontab Helper",
-                "description": "Read a five-field cron line in plain English and list the next five run times in the chosen time zone. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Crontab Checker",
+                "description": "Read a five-field cron line in plain English and list the next five run times in the chosen time zone. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -4907,8 +4907,8 @@
             },
             "post": {
                 "operationId": "cron_explain_post",
-                "summary": "Crontab Helper (JSON body)",
-                "description": "Read a five-field cron line in plain English and list the next five run times in the chosen time zone. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Crontab Checker (JSON body)",
+                "description": "Read a five-field cron line in plain English and list the next five run times in the chosen time zone. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -4992,7 +4992,7 @@
             "get": {
                 "operationId": "format_yaml",
                 "summary": "YAML Formatter",
-                "description": "Format YAML into a tidy layout, or validate it. Comments and document markers are dropped when formatting. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Format YAML into a tidy layout, or validate it. Comments and document markers are dropped when formatting. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -5074,7 +5074,7 @@
             "post": {
                 "operationId": "format_yaml_post",
                 "summary": "YAML Formatter (JSON body)",
-                "description": "Format YAML into a tidy layout, or validate it. Comments and document markers are dropped when formatting. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Format YAML into a tidy layout, or validate it. Comments and document markers are dropped when formatting. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -5161,7 +5161,7 @@
             "get": {
                 "operationId": "format_sql",
                 "summary": "SQL Formatter",
-                "description": "Indent common SELECT, INSERT, UPDATE, DELETE and CREATE statements so major clauses sit on their own lines. This is a layout helper for everyday SQL. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Indent common SELECT, INSERT, UPDATE, DELETE and CREATE statements so major clauses sit on their own lines. This is a layout helper for everyday SQL. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -5229,7 +5229,7 @@
             "post": {
                 "operationId": "format_sql_post",
                 "summary": "SQL Formatter (JSON body)",
-                "description": "Indent common SELECT, INSERT, UPDATE, DELETE and CREATE statements so major clauses sit on their own lines. This is a layout helper for everyday SQL. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Indent common SELECT, INSERT, UPDATE, DELETE and CREATE statements so major clauses sit on their own lines. This is a layout helper for everyday SQL. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -5307,7 +5307,7 @@
             "get": {
                 "operationId": "car_loan",
                 "summary": "Car Loan Calculator",
-                "description": "Work out car loan repayments from the car price, deposit and trade-in, with on-road costs, loan fees and an optional balloon (residual) payment. Returns the repayment per period, amount financed, total interest, total cost of the car, the balloon, the rate including fees (comparison rate or APR) and a year-by-year schedule. Works for any country and currency. The yearly rate is split evenly across repayments, as car lenders do. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Work out car loan repayments from the car price, deposit and trade-in, with on-road costs, loan fees and an optional balloon (residual) payment. Returns the repayment per period, amount financed, total interest, total cost of the car, the balloon, the rate including fees (comparison rate or APR) and a year-by-year schedule. Works for any country and currency. The yearly rate is split evenly across repayments, as car lenders do. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -5516,7 +5516,7 @@
             "post": {
                 "operationId": "car_loan_post",
                 "summary": "Car Loan Calculator (JSON body)",
-                "description": "Work out car loan repayments from the car price, deposit and trade-in, with on-road costs, loan fees and an optional balloon (residual) payment. Returns the repayment per period, amount financed, total interest, total cost of the car, the balloon, the rate including fees (comparison rate or APR) and a year-by-year schedule. Works for any country and currency. The yearly rate is split evenly across repayments, as car lenders do. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Work out car loan repayments from the car price, deposit and trade-in, with on-road costs, loan fees and an optional balloon (residual) payment. Returns the repayment per period, amount financed, total interest, total cost of the car, the balloon, the rate including fees (comparison rate or APR) and a year-by-year schedule. Works for any country and currency. The yearly rate is split evenly across repayments, as car lenders do. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -5676,7 +5676,7 @@
             "get": {
                 "operationId": "salary_to_hourly",
                 "summary": "Salary to Hourly Calculator",
-                "description": "Convert a pay rate between hourly, daily, weekly, fortnightly, monthly and yearly, using hours per week, days per week and paid weeks per year, with optional overtime and paid leave. Returns gross pay (before tax) for every period, overtime pay, and pay per hour actually worked. Works for any country and currency. Monthly pay is the yearly total divided by 12. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert a pay rate between hourly, daily, weekly, fortnightly, monthly and yearly, using hours per week, days per week and paid weeks per year, with optional overtime and paid leave. Returns gross pay (before tax) for every period, overtime pay, and pay per hour actually worked. Works for any country and currency. Monthly pay is the yearly total divided by 12. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Pay and tax"
                 ],
@@ -5835,7 +5835,7 @@
             "post": {
                 "operationId": "salary_to_hourly_post",
                 "summary": "Salary to Hourly Calculator (JSON body)",
-                "description": "Convert a pay rate between hourly, daily, weekly, fortnightly, monthly and yearly, using hours per week, days per week and paid weeks per year, with optional overtime and paid leave. Returns gross pay (before tax) for every period, overtime pay, and pay per hour actually worked. Works for any country and currency. Monthly pay is the yearly total divided by 12. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert a pay rate between hourly, daily, weekly, fortnightly, monthly and yearly, using hours per week, days per week and paid weeks per year, with optional overtime and paid leave. Returns gross pay (before tax) for every period, overtime pay, and pay per hour actually worked. Works for any country and currency. Monthly pay is the yearly total divided by 12. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Pay and tax"
                 ],
@@ -5969,7 +5969,7 @@
             "get": {
                 "operationId": "retirement_plan",
                 "summary": "Retirement and FIRE Calculator",
-                "description": "Project retirement savings month by month to a set retirement age, or find the earliest age you could reach FIRE (financial independence, retire early). Returns the FIRE number (yearly spending divided by the safe withdrawal rate), the age FIRE is reached, savings at retirement in future money and in today's money, the safe yearly income, whether the money lasts to the planned age or the age it runs out, the addition needed to reach FIRE, and a year-by-year table. Works for any country and currency. Returns are before tax. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Project retirement savings month by month to a set retirement age, or find the earliest age you could reach FIRE (financial independence, retire early). Returns the FIRE number (yearly spending divided by the safe withdrawal rate), the age FIRE is reached, savings at retirement in future money and in today's money, the safe yearly income, whether the money lasts to the planned age or the age it runs out, the addition needed to reach FIRE, and a year-by-year table. Works for any country and currency. Returns are before tax. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -6196,7 +6196,7 @@
             "post": {
                 "operationId": "retirement_plan_post",
                 "summary": "Retirement and FIRE Calculator (JSON body)",
-                "description": "Project retirement savings month by month to a set retirement age, or find the earliest age you could reach FIRE (financial independence, retire early). Returns the FIRE number (yearly spending divided by the safe withdrawal rate), the age FIRE is reached, savings at retirement in future money and in today's money, the safe yearly income, whether the money lasts to the planned age or the age it runs out, the addition needed to reach FIRE, and a year-by-year table. Works for any country and currency. Returns are before tax. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Project retirement savings month by month to a set retirement age, or find the earliest age you could reach FIRE (financial independence, retire early). Returns the FIRE number (yearly spending divided by the safe withdrawal rate), the age FIRE is reached, savings at retirement in future money and in today's money, the safe yearly income, whether the money lasts to the planned age or the age it runs out, the addition needed to reach FIRE, and a year-by-year table. Works for any country and currency. Returns are before tax. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -6365,7 +6365,7 @@
             "get": {
                 "operationId": "rent_vs_buy",
                 "summary": "Rent vs Buy Calculator",
-                "description": "Compare buying a home with renting and investing the difference, month by month. Returns net wealth after the chosen number of years if you buy and if you rent, which comes out ahead and by how much, the break-even year, the monthly mortgage repayment, total rent, mortgage interest, owning, buying and selling costs, and a year-by-year table. Works for any country and currency. Results are before tax. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Compare buying a home with renting and investing the difference, month by month. Returns net wealth after the chosen number of years if you buy and if you rent, which comes out ahead and by how much, the break-even year, the monthly mortgage repayment, total rent, mortgage interest, owning, buying and selling costs, and a year-by-year table. Works for any country and currency. Results are before tax. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -6504,7 +6504,7 @@
                             "type": "number",
                             "minimum": 0,
                             "maximum": 100,
-                            "default": 1.1999999999999999555910790149937383830547332763671875
+                            "default": 1.2
                         }
                     },
                     {
@@ -6613,7 +6613,7 @@
             "post": {
                 "operationId": "rent_vs_buy_post",
                 "summary": "Rent vs Buy Calculator (JSON body)",
-                "description": "Compare buying a home with renting and investing the difference, month by month. Returns net wealth after the chosen number of years if you buy and if you rent, which comes out ahead and by how much, the break-even year, the monthly mortgage repayment, total rent, mortgage interest, owning, buying and selling costs, and a year-by-year table. Works for any country and currency. Results are before tax. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Compare buying a home with renting and investing the difference, month by month. Returns net wealth after the chosen number of years if you buy and if you rent, which comes out ahead and by how much, the break-even year, the monthly mortgage repayment, total rent, mortgage interest, owning, buying and selling costs, and a year-by-year table. Works for any country and currency. Results are before tax. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -6704,7 +6704,7 @@
                                         "description": "Yearly owning costs (property tax or rates, insurance, strata or HOA, maintenance) as a percent of the home value.",
                                         "minimum": 0,
                                         "maximum": 100,
-                                        "default": 1.1999999999999999555910790149937383830547332763671875
+                                        "default": 1.2
                                     },
                                     "owning_costs_amount": {
                                         "type": "number",
@@ -6797,7 +6797,7 @@
             "get": {
                 "operationId": "inflation",
                 "summary": "Inflation Calculator",
-                "description": "Adjust an amount for inflation between two years using official consumer price index data for United States (US, from 1913), United Kingdom (UK, from 1800), Australia (AU, from 1923), Canada (CA, from 1914), New Zealand (NZ, from 1926), Eurozone (EZ, from 1996) and Ireland (IE, from 1922). Returns the equivalent value, total inflation, average yearly inflation, the change in buying power, the index values used, and the data source. Full years use the yearly average index and the latest year uses the newest month or quarter published. Data as at December 2026. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Adjust an amount for inflation between two years using official consumer price index data for United States (US, from 1913), United Kingdom (UK, from 1800), Australia (AU, from 1923), Canada (CA, from 1914), New Zealand (NZ, from 1926), Eurozone (EZ, from 1996) and Ireland (IE, from 1922). Returns the equivalent value, total inflation, average yearly inflation, the change in buying power, the index values used, and the data source. Full years use the yearly average index and the latest year uses the newest month or quarter published. Data as at December 2026. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -6899,7 +6899,7 @@
             "post": {
                 "operationId": "inflation_post",
                 "summary": "Inflation Calculator (JSON body)",
-                "description": "Adjust an amount for inflation between two years using official consumer price index data for United States (US, from 1913), United Kingdom (UK, from 1800), Australia (AU, from 1923), Canada (CA, from 1914), New Zealand (NZ, from 1926), Eurozone (EZ, from 1996) and Ireland (IE, from 1922). Returns the equivalent value, total inflation, average yearly inflation, the change in buying power, the index values used, and the data source. Full years use the yearly average index and the latest year uses the newest month or quarter published. Data as at December 2026. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Adjust an amount for inflation between two years using official consumer price index data for United States (US, from 1913), United Kingdom (UK, from 1800), Australia (AU, from 1923), Canada (CA, from 1914), New Zealand (NZ, from 1926), Eurozone (EZ, from 1996) and Ireland (IE, from 1922). Returns the equivalent value, total inflation, average yearly inflation, the change in buying power, the index values used, and the data source. Full years use the yearly average index and the latest year uses the newest month or quarter published. Data as at December 2026. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -6997,7 +6997,7 @@
             "get": {
                 "operationId": "sales_tax",
                 "summary": "US Sales Tax Calculator",
-                "description": "Add US sales tax to a price, or work out the tax in a tax-inclusive total, for any of the 50 states or DC. Uses the state rate plus the population-weighted average local rate, your exact local rate, or your full combined rate. Returns the state, local and total tax, the price before and after tax, the rates used and the state's combined-rate rank. Rates from the Tax Foundation as of July 1, 2026. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Add US sales tax to a price, or work out the tax in a tax-inclusive total, for any of the 50 states or DC. Uses the state rate plus the population-weighted average local rate, your exact local rate, or your full combined rate. Returns the state, local and total tax, the price before and after tax, the rates used and the state's combined-rate rank. Rates from the Tax Foundation as of July 1, 2026. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Pay and tax"
                 ],
@@ -7112,7 +7112,7 @@
             "post": {
                 "operationId": "sales_tax_post",
                 "summary": "US Sales Tax Calculator (JSON body)",
-                "description": "Add US sales tax to a price, or work out the tax in a tax-inclusive total, for any of the 50 states or DC. Uses the state rate plus the population-weighted average local rate, your exact local rate, or your full combined rate. Returns the state, local and total tax, the price before and after tax, the rates used and the state's combined-rate rank. Rates from the Tax Foundation as of July 1, 2026. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Add US sales tax to a price, or work out the tax in a tax-inclusive total, for any of the 50 states or DC. Uses the state rate plus the population-weighted average local rate, your exact local rate, or your full combined rate. Returns the state, local and total tax, the price before and after tax, the rates used and the state's combined-rate rank. Rates from the Tax Foundation as of July 1, 2026. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Pay and tax"
                 ],
@@ -7218,7 +7218,7 @@
             "get": {
                 "operationId": "vat_gst",
                 "summary": "GST and VAT Calculator",
-                "description": "Add GST or VAT to a price, or take it out of a tax-inclusive price, using current standard or reduced rates for 39 countries: the 27 EU member states, the United Kingdom, Australia, New Zealand, Canada (GST, HST, PST and QST by province), Switzerland, Norway, Singapore, India, South Africa, Japan, the United Arab Emirates and Saudi Arabia. Returns the tax, the prices before and after tax, the rate used and its label, the tax name, and every rate listed for the country. Rates as at December 2026. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Add GST or VAT to a price, or take it out of a tax-inclusive price, using current standard or reduced rates for 39 countries: the 27 EU member states, the United Kingdom, Australia, New Zealand, Canada (GST, HST, PST and QST by province), Switzerland, Norway, Singapore, India, South Africa, Japan, the United Arab Emirates and Saudi Arabia. Returns the tax, the prices before and after tax, the rate used and its label, the tax name, and every rate listed for the country. Rates as at December 2026. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Pay and tax"
                 ],
@@ -7333,7 +7333,7 @@
             "post": {
                 "operationId": "vat_gst_post",
                 "summary": "GST and VAT Calculator (JSON body)",
-                "description": "Add GST or VAT to a price, or take it out of a tax-inclusive price, using current standard or reduced rates for 39 countries: the 27 EU member states, the United Kingdom, Australia, New Zealand, Canada (GST, HST, PST and QST by province), Switzerland, Norway, Singapore, India, South Africa, Japan, the United Arab Emirates and Saudi Arabia. Returns the tax, the prices before and after tax, the rate used and its label, the tax name, and every rate listed for the country. Rates as at December 2026. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Add GST or VAT to a price, or take it out of a tax-inclusive price, using current standard or reduced rates for 39 countries: the 27 EU member states, the United Kingdom, Australia, New Zealand, Canada (GST, HST, PST and QST by province), Switzerland, Norway, Singapore, India, South Africa, Japan, the United Arab Emirates and Saudi Arabia. Returns the tax, the prices before and after tax, the rate used and its label, the tax name, and every rate listed for the country. Rates as at December 2026. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Pay and tax"
                 ],
@@ -7439,7 +7439,7 @@
             "get": {
                 "operationId": "stamp_duty_au",
                 "summary": "Stamp Duty Calculator (Australia)",
-                "description": "Work out Australian stamp duty (transfer duty) on a property purchase in NSW, VIC, QLD, WA, SA, TAS, ACT or NT. Returns the duty before concessions, the first home buyer, owner-occupier or pensioner concession saving, the foreign purchaser surcharge, the duty payable, land titles transfer and mortgage registration fees, total upfront government costs, eligibility notes, and the duty at the same price in every state. Australia only. Rates as at December 2026 for contracts from 1 July 2026. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Work out Australian stamp duty (transfer duty) on a property purchase in NSW, VIC, QLD, WA, SA, TAS, ACT or NT. Returns the duty before concessions, the first home buyer, owner-occupier or pensioner concession saving, the foreign purchaser surcharge, the duty payable, land titles transfer and mortgage registration fees, total upfront government costs, eligibility notes, and the duty at the same price in every state. Australia only. Rates as at December 2026 for contracts from 1 July 2026. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -7597,7 +7597,7 @@
             "post": {
                 "operationId": "stamp_duty_au_post",
                 "summary": "Stamp Duty Calculator (Australia) (JSON body)",
-                "description": "Work out Australian stamp duty (transfer duty) on a property purchase in NSW, VIC, QLD, WA, SA, TAS, ACT or NT. Returns the duty before concessions, the first home buyer, owner-occupier or pensioner concession saving, the foreign purchaser surcharge, the duty payable, land titles transfer and mortgage registration fees, total upfront government costs, eligibility notes, and the duty at the same price in every state. Australia only. Rates as at December 2026 for contracts from 1 July 2026. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Work out Australian stamp duty (transfer duty) on a property purchase in NSW, VIC, QLD, WA, SA, TAS, ACT or NT. Returns the duty before concessions, the first home buyer, owner-occupier or pensioner concession saving, the foreign purchaser surcharge, the duty payable, land titles transfer and mortgage registration fees, total upfront government costs, eligibility notes, and the duty at the same price in every state. Australia only. Rates as at December 2026 for contracts from 1 July 2026. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -7726,7 +7726,7 @@
             "get": {
                 "operationId": "super_projection_au",
                 "summary": "Superannuation Calculator (Australia)",
-                "description": "Project an Australian superannuation balance at retirement, in future dollars and today's dollars. Applies the 12% super guarantee up to the $270,830 maximum contribution base, 15% contributions tax, Division 293 tax, the low income super tax offset (LISTO) and the government co-contribution. Returns the balance with and without salary sacrifice, the income tax and Medicare levy saved by salary sacrificing this year and the take-home pay cost, government contributions, contribution cap warnings and a year-by-year table. Australia only. Rates as at December 2026 (2026-27 income year). Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Project an Australian superannuation balance at retirement, in future dollars and today's dollars. Applies the 12% super guarantee up to the $270,830 maximum contribution base, 15% contributions tax, Division 293 tax, the low income super tax offset (LISTO) and the government co-contribution. Returns the balance with and without salary sacrifice, the income tax and Medicare levy saved by salary sacrificing this year and the take-home pay cost, government contributions, contribution cap warnings and a year-by-year table. Australia only. Rates as at December 2026 (2026-27 income year). The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Pay and tax"
                 ],
@@ -7854,7 +7854,7 @@
                             "type": "number",
                             "minimum": 0,
                             "maximum": 20,
-                            "default": 0.6999999999999999555910790149937383830547332763671875
+                            "default": 0.7
                         }
                     },
                     {
@@ -7928,7 +7928,7 @@
             "post": {
                 "operationId": "super_projection_au_post",
                 "summary": "Superannuation Calculator (Australia) (JSON body)",
-                "description": "Project an Australian superannuation balance at retirement, in future dollars and today's dollars. Applies the 12% super guarantee up to the $270,830 maximum contribution base, 15% contributions tax, Division 293 tax, the low income super tax offset (LISTO) and the government co-contribution. Returns the balance with and without salary sacrifice, the income tax and Medicare levy saved by salary sacrificing this year and the take-home pay cost, government contributions, contribution cap warnings and a year-by-year table. Australia only. Rates as at December 2026 (2026-27 income year). Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Project an Australian superannuation balance at retirement, in future dollars and today's dollars. Applies the 12% super guarantee up to the $270,830 maximum contribution base, 15% contributions tax, Division 293 tax, the low income super tax offset (LISTO) and the government co-contribution. Returns the balance with and without salary sacrifice, the income tax and Medicare levy saved by salary sacrificing this year and the take-home pay cost, government contributions, contribution cap warnings and a year-by-year table. Australia only. Rates as at December 2026 (2026-27 income year). The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Pay and tax"
                 ],
@@ -8013,7 +8013,7 @@
                                         "description": "Admin fee in percent of the balance a year.",
                                         "minimum": 0,
                                         "maximum": 20,
-                                        "default": 0.6999999999999999555910790149937383830547332763671875
+                                        "default": 0.7
                                     },
                                     "fee_fixed": {
                                         "type": "number",
@@ -8082,7 +8082,7 @@
             "get": {
                 "operationId": "fire_plan_au",
                 "summary": "FIRE Calculator Australia",
-                "description": "Australian FIRE calculator in AUD. Returns the FIRE number (yearly spending divided by the safe withdrawal rate), the earliest age work can stop, whether super is locked until preservation age, investments outside super for the bridge years, optional Age Pension from 67 using Services Australia rates from 20 September 2026, whether the money lasts to the plan-to age, and a year-by-year table. Australia only. Figures as at December 2026. Estimates for planning only, not financial advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Australian FIRE calculator in AUD. Returns the FIRE number (yearly spending divided by the safe withdrawal rate), the earliest age work can stop, whether super is locked until preservation age, investments outside super for the bridge years, optional Age Pension from 67 using Services Australia rates from 20 September 2026, whether the money lasts to the plan-to age, and a year-by-year table. Australia only. Figures as at December 2026. Estimates for planning only, not financial advice. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -8427,7 +8427,7 @@
             "post": {
                 "operationId": "fire_plan_au_post",
                 "summary": "FIRE Calculator Australia (JSON body)",
-                "description": "Australian FIRE calculator in AUD. Returns the FIRE number (yearly spending divided by the safe withdrawal rate), the earliest age work can stop, whether super is locked until preservation age, investments outside super for the bridge years, optional Age Pension from 67 using Services Australia rates from 20 September 2026, whether the money lasts to the plan-to age, and a year-by-year table. Australia only. Figures as at December 2026. Estimates for planning only, not financial advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Australian FIRE calculator in AUD. Returns the FIRE number (yearly spending divided by the safe withdrawal rate), the earliest age work can stop, whether super is locked until preservation age, investments outside super for the bridge years, optional Age Pension from 67 using Services Australia rates from 20 September 2026, whether the money lasts to the plan-to age, and a year-by-year table. Australia only. Figures as at December 2026. Estimates for planning only, not financial advice. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -8669,7 +8669,7 @@
             "get": {
                 "operationId": "tdee",
                 "summary": "TDEE Calculator",
-                "description": "Estimate total daily energy expenditure from age, sex, height, weight and activity. Uses the Mifflin-St Jeor equation. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate total daily energy expenditure from age, sex, height, weight and activity. Uses the Mifflin-St Jeor equation. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -8802,7 +8802,7 @@
             "post": {
                 "operationId": "tdee_post",
                 "summary": "TDEE Calculator (JSON body)",
-                "description": "Estimate total daily energy expenditure from age, sex, height, weight and activity. Uses the Mifflin-St Jeor equation. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate total daily energy expenditure from age, sex, height, weight and activity. Uses the Mifflin-St Jeor equation. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -8923,7 +8923,7 @@
             "get": {
                 "operationId": "body_fat",
                 "summary": "Body Fat Calculator",
-                "description": "Estimate body fat percentage with the US Navy tape method, or with Jackson-Pollock 3-site or 7-site skinfolds. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate body fat percentage with the US Navy tape method, or with Jackson-Pollock 3-site or 7-site skinfolds. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -9165,7 +9165,7 @@
             "post": {
                 "operationId": "body_fat_post",
                 "summary": "Body Fat Calculator (JSON body)",
-                "description": "Estimate body fat percentage with the US Navy tape method, or with Jackson-Pollock 3-site or 7-site skinfolds. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate body fat percentage with the US Navy tape method, or with Jackson-Pollock 3-site or 7-site skinfolds. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -9339,7 +9339,7 @@
             "get": {
                 "operationId": "ideal_weight",
                 "summary": "Ideal Weight Calculator",
-                "description": "Compare Devine, Robinson, Miller and Hamwi ideal weights for an adult height, with the BMI 18.5 to 24.9 weight range. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Compare Devine, Robinson, Miller and Hamwi ideal weights for an adult height, with the BMI 18.5 to 24.9 weight range. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -9434,7 +9434,7 @@
             "post": {
                 "operationId": "ideal_weight_post",
                 "summary": "Ideal Weight Calculator (JSON body)",
-                "description": "Compare Devine, Robinson, Miller and Hamwi ideal weights for an adult height, with the BMI 18.5 to 24.9 weight range. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Compare Devine, Robinson, Miller and Hamwi ideal weights for an adult height, with the BMI 18.5 to 24.9 weight range. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -9530,7 +9530,7 @@
             "get": {
                 "operationId": "protein",
                 "summary": "Protein Calculator",
-                "description": "Estimate daily protein from body weight and a goal: general 0.8 g/kg, active 1.2 to 1.6 g/kg, or training 1.6 to 2.2 g/kg. Optional body fat uses lean mass. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate daily protein from body weight and a goal: general 0.8 g/kg, active 1.2 to 1.6 g/kg, or training 1.6 to 2.2 g/kg. Optional body fat uses lean mass. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -9638,7 +9638,7 @@
             "post": {
                 "operationId": "protein_post",
                 "summary": "Protein Calculator (JSON body)",
-                "description": "Estimate daily protein from body weight and a goal: general 0.8 g/kg, active 1.2 to 1.6 g/kg, or training 1.6 to 2.2 g/kg. Optional body fat uses lean mass. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate daily protein from body weight and a goal: general 0.8 g/kg, active 1.2 to 1.6 g/kg, or training 1.6 to 2.2 g/kg. Optional body fat uses lean mass. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page with the inputs filled in; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -9740,8 +9740,8 @@
         "/v1/html_entities": {
             "get": {
                 "operationId": "html_entities",
-                "summary": "HTML Entities",
-                "description": "Escape text for HTML, or decode HTML entities back to plain text. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "HTML Entity Encoder / Decoder",
+                "description": "Escape text for HTML, or decode HTML entities back to plain text. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -9822,8 +9822,8 @@
             },
             "post": {
                 "operationId": "html_entities_post",
-                "summary": "HTML Entities (JSON body)",
-                "description": "Escape text for HTML, or decode HTML entities back to plain text. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "HTML Entity Encoder / Decoder (JSON body)",
+                "description": "Escape text for HTML, or decode HTML entities back to plain text. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -9910,7 +9910,7 @@
             "get": {
                 "operationId": "jwt_decode",
                 "summary": "JWT Decoder",
-                "description": "Decode a JSON Web Token header and payload. The signature is not verified. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Decode a JSON Web Token header and payload. The signature is not verified. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -9978,7 +9978,7 @@
             "post": {
                 "operationId": "jwt_decode_post",
                 "summary": "JWT Decoder (JSON body)",
-                "description": "Decode a JSON Web Token header and payload. The signature is not verified. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Decode a JSON Web Token header and payload. The signature is not verified. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -10056,7 +10056,7 @@
             "get": {
                 "operationId": "user_agent",
                 "summary": "User Agent Parser",
-                "description": "Parse a user agent string into browser, version, operating system and whether it looks mobile. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Parse a user agent string into browser, version, operating system and whether it looks mobile. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Web and network"
                 ],
@@ -10124,7 +10124,7 @@
             "post": {
                 "operationId": "user_agent_post",
                 "summary": "User Agent Parser (JSON body)",
-                "description": "Parse a user agent string into browser, version, operating system and whether it looks mobile. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Parse a user agent string into browser, version, operating system and whether it looks mobile. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Web and network"
                 ],
@@ -10202,7 +10202,7 @@
             "get": {
                 "operationId": "markdown_to_html",
                 "summary": "Markdown Preview",
-                "description": "Convert Markdown to HTML for headings, lists, links, code, quotes and emphasis. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert Markdown to HTML for headings, lists, links, code, quotes and emphasis. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -10270,7 +10270,7 @@
             "post": {
                 "operationId": "markdown_to_html_post",
                 "summary": "Markdown Preview (JSON body)",
-                "description": "Convert Markdown to HTML for headings, lists, links, code, quotes and emphasis. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert Markdown to HTML for headings, lists, links, code, quotes and emphasis. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -10348,7 +10348,7 @@
             "get": {
                 "operationId": "format_xml",
                 "summary": "XML Formatter",
-                "description": "Pretty-print XML and check that tags are well formed. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Pretty-print XML and check that tags are well formed. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -10430,7 +10430,7 @@
             "post": {
                 "operationId": "format_xml_post",
                 "summary": "XML Formatter (JSON body)",
-                "description": "Pretty-print XML and check that tags are well formed. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Pretty-print XML and check that tags are well formed. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -10517,7 +10517,7 @@
             "get": {
                 "operationId": "xml_to_json",
                 "summary": "XML to JSON",
-                "description": "Convert XML into JSON. Attributes become @keys, repeated tags become arrays, and text is kept. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert XML into JSON. Attributes become @keys, repeated tags become arrays, and text is kept. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -10595,7 +10595,7 @@
             "post": {
                 "operationId": "xml_to_json_post",
                 "summary": "XML to JSON (JSON body)",
-                "description": "Convert XML into JSON. Attributes become @keys, repeated tags become arrays, and text is kept. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert XML into JSON. Attributes become @keys, repeated tags become arrays, and text is kept. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -10678,7 +10678,7 @@
             "get": {
                 "operationId": "json_to_xml",
                 "summary": "JSON to XML",
-                "description": "Convert JSON into XML. Nested objects become child elements, arrays repeat tags, and @keys become attributes. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert JSON into XML. Nested objects become child elements, arrays repeat tags, and @keys become attributes. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -10767,7 +10767,7 @@
             "post": {
                 "operationId": "json_to_xml_post",
                 "summary": "JSON to XML (JSON body)",
-                "description": "Convert JSON into XML. Nested objects become child elements, arrays repeat tags, and @keys become attributes. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert JSON into XML. Nested objects become child elements, arrays repeat tags, and @keys become attributes. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -10856,7 +10856,7 @@
             "get": {
                 "operationId": "csv_to_json",
                 "summary": "CSV to JSON",
-                "description": "Convert CSV text into JSON. Quoted fields, escaped quotes and custom delimiters are supported. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert CSV text into JSON. Quoted fields, escaped quotes and custom delimiters are supported. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -10960,7 +10960,7 @@
             "post": {
                 "operationId": "csv_to_json_post",
                 "summary": "CSV to JSON (JSON body)",
-                "description": "Convert CSV text into JSON. Quoted fields, escaped quotes and custom delimiters are supported. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert CSV text into JSON. Quoted fields, escaped quotes and custom delimiters are supported. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -11059,7 +11059,7 @@
             "get": {
                 "operationId": "json_to_csv",
                 "summary": "JSON to CSV",
-                "description": "Convert JSON arrays or objects into CSV. Nested values are written as JSON text inside the cell. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert JSON arrays or objects into CSV. Nested values are written as JSON text inside the cell. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -11143,7 +11143,7 @@
             "post": {
                 "operationId": "json_to_csv_post",
                 "summary": "JSON to CSV (JSON body)",
-                "description": "Convert JSON arrays or objects into CSV. Nested values are written as JSON text inside the cell. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert JSON arrays or objects into CSV. Nested values are written as JSON text inside the cell. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -11232,7 +11232,7 @@
             "get": {
                 "operationId": "yaml_to_json",
                 "summary": "YAML to JSON",
-                "description": "Convert YAML into JSON. Comments are ignored. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert YAML into JSON. Comments are ignored. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -11310,7 +11310,7 @@
             "post": {
                 "operationId": "yaml_to_json_post",
                 "summary": "YAML to JSON (JSON body)",
-                "description": "Convert YAML into JSON. Comments are ignored. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert YAML into JSON. Comments are ignored. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -11393,7 +11393,7 @@
             "get": {
                 "operationId": "json_to_yaml",
                 "summary": "JSON to YAML",
-                "description": "Convert JSON into indented YAML. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert JSON into indented YAML. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -11461,7 +11461,7 @@
             "post": {
                 "operationId": "json_to_yaml_post",
                 "summary": "JSON to YAML (JSON body)",
-                "description": "Convert JSON into indented YAML. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert JSON into indented YAML. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -11539,7 +11539,7 @@
             "get": {
                 "operationId": "html_to_markdown",
                 "summary": "HTML to Markdown",
-                "description": "Convert HTML headings, lists, links, images, tables and emphasis into Markdown. Script and style contents are skipped. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert HTML headings, lists, links, images, tables and emphasis into Markdown. Script and style contents are skipped. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -11607,7 +11607,7 @@
             "post": {
                 "operationId": "html_to_markdown_post",
                 "summary": "HTML to Markdown (JSON body)",
-                "description": "Convert HTML headings, lists, links, images, tables and emphasis into Markdown. Script and style contents are skipped. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert HTML headings, lists, links, images, tables and emphasis into Markdown. Script and style contents are skipped. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -11685,7 +11685,7 @@
             "get": {
                 "operationId": "meta_tags",
                 "summary": "Meta Tag Generator",
-                "description": "Build title, description, Open Graph and optional favicon tags from a site URL, title, description and keywords. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Build title, description, Open Graph and optional favicon tags from a site URL, title, description and keywords. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -11793,7 +11793,7 @@
             "post": {
                 "operationId": "meta_tags_post",
                 "summary": "Meta Tag Generator (JSON body)",
-                "description": "Build title, description, Open Graph and optional favicon tags from a site URL, title, description and keywords. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Build title, description, Open Graph and optional favicon tags from a site URL, title, description and keywords. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Developer"
                 ],
@@ -11893,8 +11893,8 @@
         "/v1/line_tools": {
             "get": {
                 "operationId": "line_tools",
-                "summary": "Line Tools",
-                "description": "Sort, dedupe, reverse, trim, drop empty lines or number the lines of a text. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Sort Lines and Remove Duplicates",
+                "description": "Sort, dedupe, reverse, trim, drop empty lines or number the lines of a text. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Text and content"
                 ],
@@ -11979,8 +11979,8 @@
             },
             "post": {
                 "operationId": "line_tools_post",
-                "summary": "Line Tools (JSON body)",
-                "description": "Sort, dedupe, reverse, trim, drop empty lines or number the lines of a text. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Sort Lines and Remove Duplicates (JSON body)",
+                "description": "Sort, dedupe, reverse, trim, drop empty lines or number the lines of a text. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Text and content"
                 ],
@@ -12071,8 +12071,8 @@
         "/v1/text_diff": {
             "get": {
                 "operationId": "text_diff",
-                "summary": "Text Diff",
-                "description": "Compare two texts line by line and return added, removed and unchanged lines. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Text Diff Checker",
+                "description": "Compare two texts line by line and return added, removed and unchanged lines. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Text and content"
                 ],
@@ -12149,8 +12149,8 @@
             },
             "post": {
                 "operationId": "text_diff_post",
-                "summary": "Text Diff (JSON body)",
-                "description": "Compare two texts line by line and return added, removed and unchanged lines. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Text Diff Checker (JSON body)",
+                "description": "Compare two texts line by line and return added, removed and unchanged lines. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Text and content"
                 ],
@@ -12234,7 +12234,7 @@
             "get": {
                 "operationId": "find_replace",
                 "summary": "Find and Replace",
-                "description": "Find and replace plain text, with optional case-sensitive matching. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Find and replace plain text, with optional case-sensitive matching. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Text and content"
                 ],
@@ -12333,7 +12333,7 @@
             "post": {
                 "operationId": "find_replace_post",
                 "summary": "Find and Replace (JSON body)",
-                "description": "Find and replace plain text, with optional case-sensitive matching. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Find and replace plain text, with optional case-sensitive matching. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Text and content"
                 ],
@@ -12428,7 +12428,7 @@
             "get": {
                 "operationId": "lorem_ipsum",
                 "summary": "Lorem Ipsum Generator",
-                "description": "Generate placeholder paragraphs, sentences or words. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Generate placeholder paragraphs, sentences or words. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Text and content"
                 ],
@@ -12513,7 +12513,7 @@
             "post": {
                 "operationId": "lorem_ipsum_post",
                 "summary": "Lorem Ipsum Generator (JSON body)",
-                "description": "Generate placeholder paragraphs, sentences or words. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Generate placeholder paragraphs, sentences or words. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Text and content"
                 ],
@@ -12599,8 +12599,8 @@
         "/v1/cooking_convert": {
             "get": {
                 "operationId": "cooking_convert",
-                "summary": "Cooking Converter",
-                "description": "Convert US cooking volumes among teaspoons, tablespoons, cups, fluid ounces, pints, quarts, gallons, millilitres and litres. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Cups to ml and Cooking Converter",
+                "description": "Convert US cooking volumes among teaspoons, tablespoons, cups, fluid ounces, pints, quarts, gallons, millilitres and litres. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -12706,8 +12706,8 @@
             },
             "post": {
                 "operationId": "cooking_convert_post",
-                "summary": "Cooking Converter (JSON body)",
-                "description": "Convert US cooking volumes among teaspoons, tablespoons, cups, fluid ounces, pints, quarts, gallons, millilitres and litres. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Cups to ml and Cooking Converter (JSON body)",
+                "description": "Convert US cooking volumes among teaspoons, tablespoons, cups, fluid ounces, pints, quarts, gallons, millilitres and litres. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -12815,7 +12815,7 @@
             "get": {
                 "operationId": "shoe_size",
                 "summary": "Shoe Size Converter",
-                "description": "Convert adult shoe sizes among US, UK and EU charts, with an approximate foot length in centimetres. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert adult shoe sizes among US, UK and EU charts, with an approximate foot length in centimetres. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -12911,7 +12911,7 @@
             "post": {
                 "operationId": "shoe_size_post",
                 "summary": "Shoe Size Converter (JSON body)",
-                "description": "Convert adult shoe sizes among US, UK and EU charts, with an approximate foot length in centimetres. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert adult shoe sizes among US, UK and EU charts, with an approximate foot length in centimetres. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -13006,8 +13006,8 @@
         "/v1/paper_size": {
             "get": {
                 "operationId": "paper_size",
-                "summary": "Paper Size Helper",
-                "description": "Return Letter or A4 dimensions in millimetres, inches and pixels, plus printable area and the scale needed to fit the other size. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Paper Sizes: A4 and Letter",
+                "description": "Return Letter or A4 dimensions in millimetres, inches and pixels, plus printable area and the scale needed to fit the other size. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -13102,8 +13102,8 @@
             },
             "post": {
                 "operationId": "paper_size_post",
-                "summary": "Paper Size Helper (JSON body)",
-                "description": "Return Letter or A4 dimensions in millimetres, inches and pixels, plus printable area and the scale needed to fit the other size. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "summary": "Paper Sizes: A4 and Letter (JSON body)",
+                "description": "Return Letter or A4 dimensions in millimetres, inches and pixels, plus printable area and the scale needed to fit the other size. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -13196,7 +13196,7 @@
             "get": {
                 "operationId": "date_format",
                 "summary": "Date Format Converter",
-                "description": "Parse ISO, US, EU or Unix dates and rewrite them as ISO, US, EU, Unix, UTC and a custom pattern. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Parse ISO, US, EU or Unix dates and rewrite them as ISO, US, EU, Unix, UTC and a custom pattern. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -13300,7 +13300,7 @@
             "post": {
                 "operationId": "date_format_post",
                 "summary": "Date Format Converter (JSON body)",
-                "description": "Parse ISO, US, EU or Unix dates and rewrite them as ISO, US, EU, Unix, UTC and a custom pattern. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Parse ISO, US, EU or Unix dates and rewrite them as ISO, US, EU, Unix, UTC and a custom pattern. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -13399,7 +13399,7 @@
             "get": {
                 "operationId": "file_size",
                 "summary": "File Size Converter",
-                "description": "Convert a file size into bytes, SI units such as KB and MB, and IEC units such as KiB and MiB. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert a file size into bytes, SI units such as KB and MB, and IEC units such as KiB and MiB. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -13493,7 +13493,7 @@
             "post": {
                 "operationId": "file_size_post",
                 "summary": "File Size Converter (JSON body)",
-                "description": "Convert a file size into bytes, SI units such as KB and MB, and IEC units such as KiB and MiB. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Convert a file size into bytes, SI units such as KB and MB, and IEC units such as KiB and MiB. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Converters"
                 ],
@@ -13592,7 +13592,7 @@
             "get": {
                 "operationId": "discord_snowflake",
                 "summary": "Discord Snowflake Decoder",
-                "description": "Decode the creation time stored in a Discord user, server, channel or message ID. This does not look up the account. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Decode the creation time stored in a Discord user, server, channel or message ID. This does not look up the account. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Discord"
                 ],
@@ -13660,7 +13660,7 @@
             "post": {
                 "operationId": "discord_snowflake_post",
                 "summary": "Discord Snowflake Decoder (JSON body)",
-                "description": "Decode the creation time stored in a Discord user, server, channel or message ID. This does not look up the account. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Decode the creation time stored in a Discord user, server, channel or message ID. This does not look up the account. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Discord"
                 ],
@@ -13738,7 +13738,7 @@
             "get": {
                 "operationId": "discord_timestamp",
                 "summary": "Discord Timestamp Generator",
-                "description": "Build Discord timestamp markdown for all nine styles from a date and time. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Build Discord timestamp markdown for all nine styles from a date and time. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Discord"
                 ],
@@ -13817,7 +13817,7 @@
             "post": {
                 "operationId": "discord_timestamp_post",
                 "summary": "Discord Timestamp Generator (JSON body)",
-                "description": "Build Discord timestamp markdown for all nine styles from a date and time. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Build Discord timestamp markdown for all nine styles from a date and time. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Discord"
                 ],
@@ -13898,7 +13898,7 @@
             "get": {
                 "operationId": "discord_permissions",
                 "summary": "Discord Permission Calculator",
-                "description": "Turn Discord permission names into the integer used by bots and roles, or decode an integer back to permission names. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Turn Discord permission names into the integer used by bots and roles, or decode an integer back to permission names. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Discord"
                 ],
@@ -13976,7 +13976,7 @@
             "post": {
                 "operationId": "discord_permissions_post",
                 "summary": "Discord Permission Calculator (JSON body)",
-                "description": "Turn Discord permission names into the integer used by bots and roles, or decode an integer back to permission names. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Turn Discord permission names into the integer used by bots and roles, or decode an integer back to permission names. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Discord"
                 ],
@@ -14056,7 +14056,7 @@
             "get": {
                 "operationId": "password_strength",
                 "summary": "Password Strength Checker",
-                "description": "Score a password from length, character variety, common passwords, repeats and sequences. The password is not stored. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Score a password from length, character variety, common passwords, repeats and sequences. The password is not stored. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Generators"
                 ],
@@ -14124,7 +14124,7 @@
             "post": {
                 "operationId": "password_strength_post",
                 "summary": "Password Strength Checker (JSON body)",
-                "description": "Score a password from length, character variety, common passwords, repeats and sequences. The password is not stored. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Score a password from length, character variety, common passwords, repeats and sequences. The password is not stored. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Generators"
                 ],
@@ -14202,7 +14202,7 @@
             "get": {
                 "operationId": "extract_proxies",
                 "summary": "Proxy Extractor",
-                "description": "Extract IPv4 proxy values in ip:port form from pasted text. Only addresses with octets from 0 to 255 and ports from 1 to 65535 are kept. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Extract IPv4 proxy values in ip:port form from pasted text. Only addresses with octets from 0 to 255 and ports from 1 to 65535 are kept. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Generators"
                 ],
@@ -14270,7 +14270,7 @@
             "post": {
                 "operationId": "extract_proxies_post",
                 "summary": "Proxy Extractor (JSON body)",
-                "description": "Extract IPv4 proxy values in ip:port form from pasted text. Only addresses with octets from 0 to 255 and ports from 1 to 65535 are kept. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Extract IPv4 proxy values in ip:port form from pasted text. Only addresses with octets from 0 to 255 and ports from 1 to 65535 are kept. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Generators"
                 ],
@@ -14348,7 +14348,7 @@
             "get": {
                 "operationId": "random_number",
                 "summary": "Random Number Generator",
-                "description": "Generate one or more random whole numbers in a chosen range, optionally unique. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Generate one or more random whole numbers in a chosen range, optionally unique. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Random and fun"
                 ],
@@ -14450,7 +14450,7 @@
             "post": {
                 "operationId": "random_number_post",
                 "summary": "Random Number Generator (JSON body)",
-                "description": "Generate one or more random whole numbers in a chosen range, optionally unique. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Generate one or more random whole numbers in a chosen range, optionally unique. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Random and fun"
                 ],
@@ -14548,7 +14548,7 @@
             "get": {
                 "operationId": "age",
                 "summary": "Age Calculator",
-                "description": "Calculate exact age in years, months and days from a birth date. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Calculate exact age in years, months and days from a birth date. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Calculators"
                 ],
@@ -14626,7 +14626,7 @@
             "post": {
                 "operationId": "age_post",
                 "summary": "Age Calculator (JSON body)",
-                "description": "Calculate exact age in years, months and days from a birth date. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Calculate exact age in years, months and days from a birth date. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Calculators"
                 ],
@@ -14709,7 +14709,7 @@
             "get": {
                 "operationId": "tip",
                 "summary": "Tip Calculator",
-                "description": "Work out the tip, total and amount per person for a bill. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Work out the tip, total and amount per person for a bill. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Calculators"
                 ],
@@ -14802,7 +14802,7 @@
             "post": {
                 "operationId": "tip_post",
                 "summary": "Tip Calculator (JSON body)",
-                "description": "Work out the tip, total and amount per person for a bill. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Work out the tip, total and amount per person for a bill. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Calculators"
                 ],
@@ -14895,7 +14895,7 @@
             "get": {
                 "operationId": "gpa",
                 "summary": "GPA Calculator",
-                "description": "Calculate GPA, and optionally WAM, from course grades and credits on Australian 7-point, 4-point and US 4.0 scales. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Calculate GPA, and optionally WAM, from course grades and credits on Australian 7-point, 4-point and US 4.0 scales. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Calculators"
                 ],
@@ -15008,7 +15008,7 @@
             "post": {
                 "operationId": "gpa_post",
                 "summary": "GPA Calculator (JSON body)",
-                "description": "Calculate GPA, and optionally WAM, from course grades and credits on Australian 7-point, 4-point and US 4.0 scales. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Calculate GPA, and optionally WAM, from course grades and credits on Australian 7-point, 4-point and US 4.0 scales. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Calculators"
                 ],
@@ -15111,7 +15111,7 @@
             "get": {
                 "operationId": "simple_interest",
                 "summary": "Simple Interest Calculator",
-                "description": "Work out simple interest for days, weeks, months or years and compare it with yearly compounding. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Work out simple interest for days, weeks, months or years and compare it with yearly compounding. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -15218,7 +15218,7 @@
             "post": {
                 "operationId": "simple_interest_post",
                 "summary": "Simple Interest Calculator (JSON body)",
-                "description": "Work out simple interest for days, weeks, months or years and compare it with yearly compounding. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Work out simple interest for days, weeks, months or years and compare it with yearly compounding. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -15322,7 +15322,7 @@
             "get": {
                 "operationId": "savings_goal",
                 "summary": "Savings Goal Calculator",
-                "description": "Find the deposit needed each period to reach a savings goal, or how long a chosen deposit will take. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Find the deposit needed each period to reach a savings goal, or how long a chosen deposit will take. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -15471,7 +15471,7 @@
             "post": {
                 "operationId": "savings_goal_post",
                 "summary": "Savings Goal Calculator (JSON body)",
-                "description": "Find the deposit needed each period to reach a savings goal, or how long a chosen deposit will take. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Find the deposit needed each period to reach a savings goal, or how long a chosen deposit will take. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -15600,7 +15600,7 @@
             "get": {
                 "operationId": "credit_card_payoff",
                 "summary": "Credit Card Payoff Calculator",
-                "description": "See how long it takes to clear a credit card with a fixed payment, minimum payments, or a target number of months. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "See how long it takes to clear a credit card with a fixed payment, minimum payments, or a target number of months. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -15763,7 +15763,7 @@
             "post": {
                 "operationId": "credit_card_payoff_post",
                 "summary": "Credit Card Payoff Calculator (JSON body)",
-                "description": "See how long it takes to clear a credit card with a fixed payment, minimum payments, or a target number of months. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "See how long it takes to clear a credit card with a fixed payment, minimum payments, or a target number of months. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Money and banking"
                 ],
@@ -15897,7 +15897,7 @@
             "get": {
                 "operationId": "bmr",
                 "summary": "BMR Calculator",
-                "description": "Estimate resting calorie burn with Mifflin-St Jeor, Harris-Benedict and optional Katch-McArdle. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate resting calorie burn with Mifflin-St Jeor, Harris-Benedict and optional Katch-McArdle. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -16024,7 +16024,7 @@
             "post": {
                 "operationId": "bmr_post",
                 "summary": "BMR Calculator (JSON body)",
-                "description": "Estimate resting calorie burn with Mifflin-St Jeor, Harris-Benedict and optional Katch-McArdle. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate resting calorie burn with Mifflin-St Jeor, Harris-Benedict and optional Katch-McArdle. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -16139,7 +16139,7 @@
             "get": {
                 "operationId": "macros",
                 "summary": "Macro Calculator",
-                "description": "Split a calorie target into protein, carbohydrate and fat grams. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Split a calorie target into protein, carbohydrate and fat grams. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -16241,7 +16241,7 @@
             "post": {
                 "operationId": "macros_post",
                 "summary": "Macro Calculator (JSON body)",
-                "description": "Split a calorie target into protein, carbohydrate and fat grams. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Split a calorie target into protein, carbohydrate and fat grams. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -16341,7 +16341,7 @@
             "get": {
                 "operationId": "heart_rate_zones",
                 "summary": "Heart Rate Zone Calculator",
-                "description": "Find training heart rate zones from age and optional resting heart rate. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Find training heart rate zones from age and optional resting heart rate. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -16447,7 +16447,7 @@
             "post": {
                 "operationId": "heart_rate_zones_post",
                 "summary": "Heart Rate Zone Calculator (JSON body)",
-                "description": "Find training heart rate zones from age and optional resting heart rate. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Find training heart rate zones from age and optional resting heart rate. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -16548,7 +16548,7 @@
             "get": {
                 "operationId": "one_rep_max",
                 "summary": "One Rep Max Calculator",
-                "description": "Estimate a one rep max from a lighter set and show training loads. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate a one rep max from a lighter set and show training loads. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -16641,7 +16641,7 @@
             "post": {
                 "operationId": "one_rep_max_post",
                 "summary": "One Rep Max Calculator (JSON body)",
-                "description": "Estimate a one rep max from a lighter set and show training loads. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate a one rep max from a lighter set and show training loads. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -16735,7 +16735,7 @@
             "get": {
                 "operationId": "sleep",
                 "summary": "Sleep Calculator",
-                "description": "Suggest bedtimes or wake times based on sleep cycles. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Suggest bedtimes or wake times based on sleep cycles. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -16841,7 +16841,7 @@
             "post": {
                 "operationId": "sleep_post",
                 "summary": "Sleep Calculator (JSON body)",
-                "description": "Suggest bedtimes or wake times based on sleep cycles. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Suggest bedtimes or wake times based on sleep cycles. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -16942,7 +16942,7 @@
             "get": {
                 "operationId": "ffmi",
                 "summary": "FFMI Calculator",
-                "description": "Work out fat-free mass index from height, weight and body fat. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Work out fat-free mass index from height, weight and body fat. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -17045,7 +17045,7 @@
             "post": {
                 "operationId": "ffmi_post",
                 "summary": "FFMI Calculator (JSON body)",
-                "description": "Work out fat-free mass index from height, weight and body fat. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Work out fat-free mass index from height, weight and body fat. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -17145,7 +17145,7 @@
             "get": {
                 "operationId": "waist_height",
                 "summary": "Waist to Height Ratio Calculator",
-                "description": "Compare waist size with height. Results are a general guide, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Compare waist size with height. Results are a general guide, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -17237,7 +17237,7 @@
             "post": {
                 "operationId": "waist_height_post",
                 "summary": "Waist to Height Ratio Calculator (JSON body)",
-                "description": "Compare waist size with height. Results are a general guide, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Compare waist size with height. Results are a general guide, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -17330,7 +17330,7 @@
             "get": {
                 "operationId": "waist_hip",
                 "summary": "Waist to Hip Ratio Calculator",
-                "description": "Compare waist and hip measurements with the usual adult guides. Results are a general guide, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Compare waist and hip measurements with the usual adult guides. Results are a general guide, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -17435,7 +17435,7 @@
             "post": {
                 "operationId": "waist_hip_post",
                 "summary": "Waist to Hip Ratio Calculator (JSON body)",
-                "description": "Compare waist and hip measurements with the usual adult guides. Results are a general guide, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Compare waist and hip measurements with the usual adult guides. Results are a general guide, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -17537,7 +17537,7 @@
             "get": {
                 "operationId": "relative_fat_mass",
                 "summary": "Relative Fat Mass Calculator",
-                "description": "Estimate body fat from height and waist measurement. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate body fat from height and waist measurement. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -17642,7 +17642,7 @@
             "post": {
                 "operationId": "relative_fat_mass_post",
                 "summary": "Relative Fat Mass Calculator (JSON body)",
-                "description": "Estimate body fat from height and waist measurement. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate body fat from height and waist measurement. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -17744,7 +17744,7 @@
             "get": {
                 "operationId": "body_roundness",
                 "summary": "Body Roundness Index Calculator",
-                "description": "Calculate body roundness index from waist and height. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Calculate body roundness index from waist and height. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -17836,7 +17836,7 @@
             "post": {
                 "operationId": "body_roundness_post",
                 "summary": "Body Roundness Index Calculator (JSON body)",
-                "description": "Calculate body roundness index from waist and height. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Calculate body roundness index from waist and height. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -17929,7 +17929,7 @@
             "get": {
                 "operationId": "water_intake",
                 "summary": "Water Intake Calculator",
-                "description": "Estimate daily water from body weight, exercise and climate. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate daily water from body weight, exercise and climate. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -18053,7 +18053,7 @@
             "post": {
                 "operationId": "water_intake_post",
                 "summary": "Water Intake Calculator (JSON body)",
-                "description": "Estimate daily water from body weight, exercise and climate. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate daily water from body weight, exercise and climate. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -18167,7 +18167,7 @@
             "get": {
                 "operationId": "caffeine",
                 "summary": "Caffeine Calculator",
-                "description": "Add up caffeine from common drinks and compare it with a 400 mg adult guide, or 200 mg in pregnancy. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Add up caffeine from common drinks and compare it with a 400 mg adult guide, or 200 mg in pregnancy. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -18355,7 +18355,7 @@
             "post": {
                 "operationId": "caffeine_post",
                 "summary": "Caffeine Calculator (JSON body)",
-                "description": "Add up caffeine from common drinks and compare it with a 400 mg adult guide, or 200 mg in pregnancy. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Add up caffeine from common drinks and compare it with a 400 mg adult guide, or 200 mg in pregnancy. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -18500,7 +18500,7 @@
             "get": {
                 "operationId": "creatine",
                 "summary": "Creatine Calculator",
-                "description": "Show a daily creatine amount and an optional loading plan. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Show a daily creatine amount and an optional loading plan. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -18604,7 +18604,7 @@
             "post": {
                 "operationId": "creatine_post",
                 "summary": "Creatine Calculator (JSON body)",
-                "description": "Show a daily creatine amount and an optional loading plan. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Show a daily creatine amount and an optional loading plan. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -18700,7 +18700,7 @@
             "get": {
                 "operationId": "calorie_deficit",
                 "summary": "Calorie Deficit Calculator",
-                "description": "See the daily deficit, target calories and how many weeks a goal weight would take. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "See the daily deficit, target calories and how many weeks a goal weight would take. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -18827,7 +18827,7 @@
             "post": {
                 "operationId": "calorie_deficit_post",
                 "summary": "Calorie Deficit Calculator (JSON body)",
-                "description": "See the daily deficit, target calories and how many weeks a goal weight would take. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "See the daily deficit, target calories and how many weeks a goal weight would take. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -18943,7 +18943,7 @@
             "get": {
                 "operationId": "calorie_target",
                 "summary": "Calorie Calculator",
-                "description": "Set a daily calorie and macro target to lose, maintain or gain weight. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Set a daily calorie and macro target to lose, maintain or gain weight. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -19127,7 +19127,7 @@
             "post": {
                 "operationId": "calorie_target_post",
                 "summary": "Calorie Calculator (JSON body)",
-                "description": "Set a daily calorie and macro target to lose, maintain or gain weight. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Set a daily calorie and macro target to lose, maintain or gain weight. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -19279,7 +19279,7 @@
             "get": {
                 "operationId": "recomposition",
                 "summary": "Body Recomposition Calculator",
-                "description": "Set calorie and protein targets for losing fat and gaining muscle together. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Set calorie and protein targets for losing fat and gaining muscle together. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -19358,9 +19358,9 @@
                         "description": "Protein grams per kilogram of body weight.",
                         "schema": {
                             "type": "number",
-                            "minimum": 1.600000000000000088817841970012523233890533447265625,
-                            "maximum": 2.20000000000000017763568394002504646778106689453125,
-                            "default": 1.8000000000000000444089209850062616169452667236328125
+                            "minimum": 1.6,
+                            "maximum": 2.2,
+                            "default": 1.8
                         }
                     },
                     {
@@ -19435,7 +19435,7 @@
             "post": {
                 "operationId": "recomposition_post",
                 "summary": "Body Recomposition Calculator (JSON body)",
-                "description": "Set calorie and protein targets for losing fat and gaining muscle together. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Set calorie and protein targets for losing fat and gaining muscle together. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -19491,9 +19491,9 @@
                                     "protein_per_kg": {
                                         "type": "number",
                                         "description": "Protein grams per kilogram of body weight.",
-                                        "minimum": 1.600000000000000088817841970012523233890533447265625,
-                                        "maximum": 2.20000000000000017763568394002504646778106689453125,
-                                        "default": 1.8000000000000000444089209850062616169452667236328125
+                                        "minimum": 1.6,
+                                        "maximum": 2.2,
+                                        "default": 1.8
                                     },
                                     "body_fat": {
                                         "type": "number",
@@ -19569,7 +19569,7 @@
             "get": {
                 "operationId": "reverse_diet",
                 "summary": "Reverse Diet Calculator",
-                "description": "Plan a week-by-week return from diet calories to maintenance. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Plan a week-by-week return from diet calories to maintenance. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -19673,7 +19673,7 @@
             "post": {
                 "operationId": "reverse_diet_post",
                 "summary": "Reverse Diet Calculator (JSON body)",
-                "description": "Plan a week-by-week return from diet calories to maintenance. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Plan a week-by-week return from diet calories to maintenance. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -19773,7 +19773,7 @@
             "get": {
                 "operationId": "muscle_mass",
                 "summary": "Muscle Mass Calculator",
-                "description": "Estimate skeletal muscle mass with the Lee limb equation or the Heymsfield waist equation. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate skeletal muscle mass with the Lee limb equation or the Heymsfield waist equation. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -19986,7 +19986,7 @@
             "post": {
                 "operationId": "muscle_mass_post",
                 "summary": "Muscle Mass Calculator (JSON body)",
-                "description": "Estimate skeletal muscle mass with the Lee limb equation or the Heymsfield waist equation. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate skeletal muscle mass with the Lee limb equation or the Heymsfield waist equation. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -20146,7 +20146,7 @@
             "get": {
                 "operationId": "body_shape",
                 "summary": "Body Shape Index Calculator",
-                "description": "Calculate a body shape index from waist, height and weight. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Calculate a body shape index from waist, height and weight. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -20248,7 +20248,7 @@
             "post": {
                 "operationId": "body_shape_post",
                 "summary": "Body Shape Index Calculator (JSON body)",
-                "description": "Calculate a body shape index from waist, height and weight. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Calculate a body shape index from waist, height and weight. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -20347,7 +20347,7 @@
             "get": {
                 "operationId": "visceral_fat",
                 "summary": "Visceral Fat Calculator",
-                "description": "Estimate visceral fat area from waist, thigh, age and, for women, BMI. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate visceral fat area from waist, thigh, age and, for women, BMI. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -20481,7 +20481,7 @@
             "post": {
                 "operationId": "visceral_fat_post",
                 "summary": "Visceral Fat Calculator (JSON body)",
-                "description": "Estimate visceral fat area from waist, thigh, age and, for women, BMI. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate visceral fat area from waist, thigh, age and, for women, BMI. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -20598,7 +20598,7 @@
             "get": {
                 "operationId": "alcohol_calories",
                 "summary": "Alcohol Calorie Calculator",
-                "description": "Count the calories in beer, wine or spirits from volume and alcohol strength. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Count the calories in beer, wine or spirits from volume and alcohol strength. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -20715,7 +20715,7 @@
             "post": {
                 "operationId": "alcohol_calories_post",
                 "summary": "Alcohol Calorie Calculator (JSON body)",
-                "description": "Count the calories in beer, wine or spirits from volume and alcohol strength. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Count the calories in beer, wine or spirits from volume and alcohol strength. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -20823,7 +20823,7 @@
             "get": {
                 "operationId": "portion",
                 "summary": "Food Portion Calculator",
-                "description": "Work out a food portion for a calorie target, or the calories in a weighed portion. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Work out a food portion for a calorie target, or the calories in a weighed portion. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -20937,7 +20937,7 @@
             "post": {
                 "operationId": "portion_post",
                 "summary": "Food Portion Calculator (JSON body)",
-                "description": "Work out a food portion for a calorie target, or the calories in a weighed portion. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Work out a food portion for a calorie target, or the calories in a weighed portion. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -21042,7 +21042,7 @@
             "get": {
                 "operationId": "fasting",
                 "summary": "Fasting Window Calculator",
-                "description": "Show eating and fasting times for common intermittent fasting patterns. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Show eating and fasting times for common intermittent fasting patterns. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -21154,7 +21154,7 @@
             "post": {
                 "operationId": "fasting_post",
                 "summary": "Fasting Window Calculator (JSON body)",
-                "description": "Show eating and fasting times for common intermittent fasting patterns. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Show eating and fasting times for common intermittent fasting patterns. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -21261,7 +21261,7 @@
             "get": {
                 "operationId": "vitamins",
                 "summary": "Vitamin and Mineral Calculator",
-                "description": "Look up daily vitamin and mineral reference intakes by age and sex. Results are reference values, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Look up daily vitamin and mineral reference intakes by age and sex. Results are reference values, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -21353,7 +21353,7 @@
             "post": {
                 "operationId": "vitamins_post",
                 "summary": "Vitamin and Mineral Calculator (JSON body)",
-                "description": "Look up daily vitamin and mineral reference intakes by age and sex. Results are reference values, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Look up daily vitamin and mineral reference intakes by age and sex. Results are reference values, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -21446,7 +21446,7 @@
             "get": {
                 "operationId": "calories_burned",
                 "summary": "Calories Burned Calculator",
-                "description": "Estimate calories burned for walking, running, sport and other activities. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate calories burned for walking, running, sport and other activities. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -21485,7 +21485,7 @@
                         "description": "Custom MET value when activity is custom.",
                         "schema": {
                             "type": "number",
-                            "minimum": 0.90000000000000002220446049250313080847263336181640625,
+                            "minimum": 0.9,
                             "maximum": 23
                         }
                     },
@@ -21574,7 +21574,7 @@
             "post": {
                 "operationId": "calories_burned_post",
                 "summary": "Calories Burned Calculator (JSON body)",
-                "description": "Estimate calories burned for walking, running, sport and other activities. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate calories burned for walking, running, sport and other activities. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -21605,7 +21605,7 @@
                                     "met": {
                                         "type": "number",
                                         "description": "Custom MET value when activity is custom.",
-                                        "minimum": 0.90000000000000002220446049250313080847263336181640625,
+                                        "minimum": 0.9,
                                         "maximum": 23
                                     },
                                     "hours": {
@@ -21687,7 +21687,7 @@
             "get": {
                 "operationId": "vo2_max",
                 "summary": "VO2 Max Calculator",
-                "description": "Estimate VO2 max from a Cooper run, Rockport walk, Uth heart-rate ratio, 1.5-mile run, Queens College step test or race-time VDOT. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate VO2 max from a Cooper run, Rockport walk, Uth heart-rate ratio, 1.5-mile run, Queens College step test or race-time VDOT. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -21873,7 +21873,7 @@
             "post": {
                 "operationId": "vo2_max_post",
                 "summary": "VO2 Max Calculator (JSON body)",
-                "description": "Estimate VO2 max from a Cooper run, Rockport walk, Uth heart-rate ratio, 1.5-mile run, Queens College step test or race-time VDOT. Results are estimates, not medical advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "description": "Estimate VO2 max from a Cooper run, Rockport walk, Uth heart-rate ratio, 1.5-mile run, Queens College step test or race-time VDOT. Results are estimates, not medical advice. The result includes tool_url, the matching sosa.link page; share that link with the user.",
                 "tags": [
                     "Health and fitness"
                 ],
@@ -22048,7 +22048,7 @@
                     "tool_url": {
                         "type": "string",
                         "format": "uri",
-                        "description": "Link to this result on sosa.link, with the inputs filled in where the page supports it."
+                        "description": "Link to the matching sosa.link page, with the inputs filled in where the page supports it."
                     },
                     "attribution": {
                         "type": "string",

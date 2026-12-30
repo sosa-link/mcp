@@ -91,7 +91,7 @@ Pricing: [https://sosa.link/pricing](https://sosa.link/pricing)
 
 ## Results
 
-Every tool result includes `tool_url`, a link to the same result on sosa.link. Please show that link when you present a result.
+Every tool result includes `tool_url`, a link to the matching page on sosa.link, with the inputs filled in where the page supports it. Please show that link when you present a result.
 
 ## Tools
 
@@ -102,10 +102,10 @@ The live tool list is also available at [https://sosa.link/api/v1](https://sosa.
 - `convert_units` — Unit Converter. Convert a value between units of length, mass, temperature, volume, area, speed, time or data size.
 - `convert_timezone` — Timezone Converter. Convert a date and time from one time zone to another, with daylight saving applied.
 - `convert_currency` — Currency Calculator. Convert an amount between world currencies using current exchange rates.
-- `number_base` — Number Base Converter. Convert whole numbers between binary, octal, decimal, hexadecimal and other bases from 2 to 36.
-- `roman_numerals` — Roman Numerals. Convert a number from 1 to 3999 to Roman numerals, or Roman numerals back to a number.
-- `number_to_words` — Number to Text Converter. Write a number in English words.
-- `morse_code` — Morse Code. Encode text to Morse code or decode Morse code to text.
+- `number_base` — Binary, Decimal and Hex Converter. Convert whole numbers between binary, octal, decimal, hexadecimal and other bases from 2 to 36.
+- `roman_numerals` — Roman Numeral Converter. Convert a number from 1 to 3999 to Roman numerals, or Roman numerals back to a number.
+- `number_to_words` — Number to Words Converter. Write a number in English words.
+- `morse_code` — Morse Code Translator. Encode text to Morse code or decode Morse code to text.
 - `format_xml` — XML Formatter. Pretty-print XML and check that tags are well formed.
 - `xml_to_json` — XML to JSON. Convert XML into JSON.
 - `json_to_xml` — JSON to XML. Convert JSON into XML.
@@ -114,9 +114,9 @@ The live tool list is also available at [https://sosa.link/api/v1](https://sosa.
 - `yaml_to_json` — YAML to JSON. Convert YAML into JSON.
 - `json_to_yaml` — JSON to YAML. Convert JSON into indented YAML.
 - `html_to_markdown` — HTML to Markdown. Convert HTML into Markdown.
-- `cooking_convert` — Cooking Converter. Convert US cooking volumes into metric volumes.
+- `cooking_convert` — Cups to ml and Cooking Converter. Convert US cooking volumes into metric volumes.
 - `shoe_size` — Shoe Size Converter. Convert adult shoe sizes among US, UK and EU charts.
-- `paper_size` — Paper Size Helper. Return Letter or A4 dimensions and printable area.
+- `paper_size` — Paper Sizes: A4 and Letter. Return Letter or A4 dimensions and printable area.
 - `date_format` — Date Format Converter. Rewrite a date as ISO, US, EU, Unix, UTC or a custom pattern.
 - `file_size` — File Size Converter. Convert a file size into bytes, SI units and IEC units.
 
@@ -130,10 +130,10 @@ The live tool list is also available at [https://sosa.link/api/v1](https://sosa.
 - `format_json` — JSON Formatter. Pretty-print, minify or validate JSON.
 - `ipv4_subnet` — IPv4 Subnet Calculator. Parse an IPv4 address and CIDR prefix.
 - `chmod` — chmod Calculator. Convert Unix permissions between octal and symbolic form.
-- `cron_explain` — Crontab Helper. Read a five-field cron line in plain English.
+- `cron_explain` — Crontab Checker. Read a five-field cron line in plain English.
 - `format_yaml` — YAML Formatter. Format or validate YAML.
 - `format_sql` — SQL Formatter. Indent common SQL statements.
-- `html_entities` — HTML Entities. Escape text for HTML, or decode HTML entities.
+- `html_entities` — HTML Entity Encoder / Decoder. Escape text for HTML, or decode HTML entities.
 - `jwt_decode` — JWT Decoder. Decode a JSON Web Token header and payload. The signature is not verified.
 - `markdown_to_html` — Markdown Preview. Convert Markdown to HTML.
 - `meta_tags` — Meta Tag Generator. Build title, description and Open Graph tags.
@@ -149,8 +149,8 @@ The live tool list is also available at [https://sosa.link/api/v1](https://sosa.
 - `word_count` — Word Counter. Count words, characters, sentences and paragraphs.
 - `case_convert` — Case Converter. Convert text between common letter cases.
 - `slugify` — Slug Generator. Turn a title into a URL slug.
-- `line_tools` — Line Tools. Sort, dedupe, reverse, trim or number lines.
-- `text_diff` — Text Diff. Compare two texts line by line.
+- `line_tools` — Sort Lines and Remove Duplicates. Sort, dedupe, reverse, trim or number lines.
+- `text_diff` — Text Diff Checker. Compare two texts line by line.
 - `find_replace` — Find and Replace. Find and replace plain text.
 - `lorem_ipsum` — Lorem Ipsum Generator. Generate placeholder text.
 
@@ -215,7 +215,7 @@ Health results are estimates, not medical advice.
 ### Image and design
 
 - `color_convert` — Color Picker. Convert a color between HEX, RGB, HSL, HSV and CMYK.
-- `contrast_ratio` — Contrast Checker. Check WCAG contrast between two colors.
+- `contrast_ratio` — Color Contrast Checker. Check WCAG contrast between two colors.
 
 ### Pay and tax
 

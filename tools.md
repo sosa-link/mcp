@@ -34,7 +34,7 @@ A copy of the OpenAPI file is in [`openapi.json`](openapi.json).
 
 ## Converters
 
-- `number_base` — [Number Base Converter](https://sosa.link/numberBase). Convert whole numbers of any size between binary, octal, decimal, hexadecimal and other bases from 2 to 36.
+- `number_base` — [Binary, Decimal and Hex Converter](https://sosa.link/numberBase). Convert whole numbers of any size between binary, octal, decimal, hexadecimal and other bases from 2 to 36.
 
 ## Developer
 
@@ -48,9 +48,9 @@ A copy of the OpenAPI file is in [`openapi.json`](openapi.json).
 
 ## Converters
 
-- `roman_numerals` — [Roman Numerals](https://sosa.link/romanNumerals). Convert a number from 1 to 3999 to Roman numerals, or Roman numerals back to a number. The direction is detected from the input.
-- `number_to_words` — [Number to Text Converter](https://sosa.link/englishNumbers). Write a number in English words, for example 1250 becomes one thousand two hundred fifty. Handles negatives, decimals and numbers up to 33 digits.
-- `morse_code` — [Morse Code](https://sosa.link/morseCode). Encode text to international Morse code or decode Morse code to text. Letters are separated by spaces and words by a slash.
+- `roman_numerals` — [Roman Numeral Converter](https://sosa.link/romanNumerals). Convert a number from 1 to 3999 to Roman numerals, or Roman numerals back to a number. The direction is detected from the input.
+- `number_to_words` — [Number to Words Converter](https://sosa.link/englishNumbers). Write a number in English words, for example 1250 becomes one thousand two hundred fifty. Handles negatives, decimals and numbers up to 33 digits.
+- `morse_code` — [Morse Code Translator](https://sosa.link/morseCode). Encode text to international Morse code or decode Morse code to text. Letters are separated by spaces and words by a slash.
 
 ## Calculators
 
@@ -69,13 +69,13 @@ A copy of the OpenAPI file is in [`openapi.json`](openapi.json).
 ## Image and design
 
 - `color_convert` — [Color Picker](https://sosa.link/colorPicker). Convert a color between HEX, RGB, HSL, HSV and CMYK.
-- `contrast_ratio` — [Contrast Checker](https://sosa.link/contrastChecker). Check the WCAG 2 contrast ratio between a text color and a background color, with AA and AAA pass results for normal and large text.
+- `contrast_ratio` — [Color Contrast Checker](https://sosa.link/contrastChecker). Check the WCAG 2 contrast ratio between a text color and a background color, with AA and AAA pass results for normal and large text.
 
 ## Developer
 
 - `ipv4_subnet` — [IPv4 Subnet Calculator](https://sosa.link/ipv4Subnet). Parse an IPv4 address and CIDR prefix and return the mask, network, broadcast, host range, host count and address type.
 - `chmod` — [chmod Calculator](https://sosa.link/chmodCalculator). Convert Unix owner, group and other permissions between octal and symbolic form, and return a chmod command for the usual nine bits.
-- `cron_explain` — [Crontab Helper](https://sosa.link/crontabHelper). Read a five-field cron line in plain English and list the next five run times in the chosen time zone.
+- `cron_explain` — [Crontab Checker](https://sosa.link/crontabHelper). Read a five-field cron line in plain English and list the next five run times in the chosen time zone.
 - `format_yaml` — [YAML Formatter](https://sosa.link/yamlFormatter). Format YAML into a tidy layout, or validate it. Comments and document markers are dropped when formatting.
 - `format_sql` — [SQL Formatter](https://sosa.link/sqlFormatter). Indent common SELECT, INSERT, UPDATE, DELETE and CREATE statements so major clauses sit on their own lines. This is a layout helper for everyday SQL.
 
@@ -119,7 +119,7 @@ A copy of the OpenAPI file is in [`openapi.json`](openapi.json).
 
 ## Developer
 
-- `html_entities` — [HTML Entities](https://sosa.link/htmlEntities). Escape text for HTML, or decode HTML entities back to plain text.
+- `html_entities` — [HTML Entity Encoder / Decoder](https://sosa.link/htmlEntities). Escape text for HTML, or decode HTML entities back to plain text.
 - `jwt_decode` — [JWT Decoder](https://sosa.link/jwtDecoder). Decode a JSON Web Token header and payload. The signature is not verified.
 
 ## Web and network
@@ -147,16 +147,16 @@ A copy of the OpenAPI file is in [`openapi.json`](openapi.json).
 
 ## Text and content
 
-- `line_tools` — [Line Tools](https://sosa.link/lineTools). Sort, dedupe, reverse, trim, drop empty lines or number the lines of a text.
-- `text_diff` — [Text Diff](https://sosa.link/textDiff). Compare two texts line by line and return added, removed and unchanged lines.
+- `line_tools` — [Sort Lines and Remove Duplicates](https://sosa.link/lineTools). Sort, dedupe, reverse, trim, drop empty lines or number the lines of a text.
+- `text_diff` — [Text Diff Checker](https://sosa.link/textDiff). Compare two texts line by line and return added, removed and unchanged lines.
 - `find_replace` — [Find and Replace](https://sosa.link/findReplace). Find and replace plain text, with optional case-sensitive matching.
 - `lorem_ipsum` — [Lorem Ipsum Generator](https://sosa.link/loremIpsum). Generate placeholder paragraphs, sentences or words.
 
 ## Converters
 
-- `cooking_convert` — [Cooking Converter](https://sosa.link/cookingConverter). Convert US cooking volumes among teaspoons, tablespoons, cups, fluid ounces, pints, quarts, gallons, millilitres and litres.
+- `cooking_convert` — [Cups to ml and Cooking Converter](https://sosa.link/cookingConverter). Convert US cooking volumes among teaspoons, tablespoons, cups, fluid ounces, pints, quarts, gallons, millilitres and litres.
 - `shoe_size` — [Shoe Size Converter](https://sosa.link/shoeSizeConverter). Convert adult shoe sizes among US, UK and EU charts, with an approximate foot length in centimetres.
-- `paper_size` — [Paper Size Helper](https://sosa.link/paperSize). Return Letter or A4 dimensions in millimetres, inches and pixels, plus printable area and the scale needed to fit the other size.
+- `paper_size` — [Paper Sizes: A4 and Letter](https://sosa.link/paperSize). Return Letter or A4 dimensions in millimetres, inches and pixels, plus printable area and the scale needed to fit the other size.
 - `date_format` — [Date Format Converter](https://sosa.link/dateFormatConverter). Parse ISO, US, EU or Unix dates and rewrite them as ISO, US, EU, Unix, UTC and a custom pattern.
 - `file_size` — [File Size Converter](https://sosa.link/fileSizeConverter). Convert a file size into bytes, SI units such as KB and MB, and IEC units such as KiB and MiB.
 
