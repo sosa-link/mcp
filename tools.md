@@ -1,6 +1,6 @@
 # Sosa Tools API
 
-These 102 tools are available from the REST API and the MCP server.
+These 103 tools are available from the REST API and the MCP server.
 
 - REST: `https://sosa.link/api/v1/{tool}`
 - Tool list: https://sosa.link/api/v1
@@ -105,6 +105,10 @@ A copy of the OpenAPI file is in [`openapi.json`](openapi.json).
 ## Pay and tax
 
 - `super_projection_au` — [Superannuation Calculator (Australia)](https://sosa.link/superCalculator). Project an Australian superannuation balance at retirement, in future dollars and today's dollars. Applies the 12% super guarantee up to the $270,830 maximum contribution base, 15% contributions tax, Division 293 tax, the low income super tax offset (LISTO) and the government co-contribution. Returns the balance with and without salary sacrifice, the income tax and Medicare levy saved by salary sacrificing this year and the take-home pay cost, government contributions, contribution cap warnings and a year-by-year table. Australia only. Rates as at December 2026 (2026-27 income year).
+
+## Money and banking
+
+- `fire_plan_au` — [FIRE Calculator Australia](https://sosa.link/auFireCalculator). Australian FIRE calculator in AUD. Returns the FIRE number (yearly spending divided by the safe withdrawal rate), the earliest age work can stop, whether super is locked until preservation age, investments outside super for the bridge years, optional Age Pension from 67 using Services Australia rates from 20 September 2026, whether the money lasts to the plan-to age, and a year-by-year table. Australia only. Figures as at December 2026. Estimates for planning only, not financial advice.
 
 ## Health and fitness
 

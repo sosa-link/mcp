@@ -16,6 +16,12 @@ curl -X POST "https://sosa.link/api/v1/loan_payment" \
   -d '{"principal": 400000, "annual_rate": 6.2, "years": 30}'
 ```
 
+## Australian FIRE
+
+```bash
+curl "https://sosa.link/api/v1/fire_plan_au?spending=60000&withdrawal_rate=4"
+```
+
 ## Paid request
 
 ```bash

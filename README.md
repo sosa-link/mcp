@@ -17,7 +17,7 @@ The server runs on sosa.link. This repository is the public listing, connection 
 - [`server.json`](server.json) — Official MCP Registry record
 - [`mcp.json`](mcp.json) — Cursor connection config
 - [`openapi.json`](openapi.json) — OpenAPI 3.1 file for the REST API
-- [`tools.md`](tools.md) — the 102 API and MCP tools
+- [`tools.md`](tools.md) — the 103 API and MCP tools
 - [`examples.md`](examples.md) — REST request examples
 - [`llms.md`](llms.md) — notes for AI agents, with links to [llms.txt](https://sosa.link/llms.txt)
 - [`CHANGELOG.md`](CHANGELOG.md)
@@ -168,6 +168,7 @@ The live tool list is also available at [https://sosa.link/api/v1](https://sosa.
 - `compound_interest` — Compound Interest Calculator. Grow savings with compound interest.
 - `car_loan` — Car Loan Calculator. Work out car loan repayments, including fees and an optional balloon payment.
 - `retirement_plan` — Retirement and FIRE Calculator. Project retirement savings or a FIRE age.
+- `fire_plan_au` — FIRE Calculator Australia. Find an Australian FIRE number and the age work can stop, with super and optional Age Pension.
 - `rent_vs_buy` — Rent vs Buy Calculator. Compare buying a home with renting.
 - `inflation` — Inflation Calculator. Adjust an amount for inflation using official CPI data.
 - `stamp_duty_au` — Stamp Duty Calculator (Australia). Work out Australian property transfer duty.

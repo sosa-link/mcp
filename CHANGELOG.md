@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2
+
+- Add the Australian FIRE calculator (`fire_plan_au`) to the public tool list and OpenAPI file.
+
 ## 1.4.1
 
 - Point the registry record at the current public repository.

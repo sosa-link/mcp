@@ -8078,6 +8078,593 @@
                 }
             }
         },
+        "/v1/fire_plan_au": {
+            "get": {
+                "operationId": "fire_plan_au",
+                "summary": "FIRE Calculator Australia",
+                "description": "Australian FIRE calculator in AUD. Returns the FIRE number (yearly spending divided by the safe withdrawal rate), the earliest age work can stop, whether super is locked until preservation age, investments outside super for the bridge years, optional Age Pension from 67 using Services Australia rates from 20 September 2026, whether the money lasts to the plan-to age, and a year-by-year table. Australia only. Figures as at December 2026. Estimates for planning only, not financial advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "tags": [
+                    "Money and banking"
+                ],
+                "security": [
+                    [],
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "mode",
+                        "in": "query",
+                        "required": false,
+                        "description": "fire: stop work as soon as spending can last to life_expectancy. retire: stop work at retirement_age.",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "fire",
+                                "retire"
+                            ],
+                            "default": "fire"
+                        }
+                    },
+                    {
+                        "name": "age",
+                        "in": "query",
+                        "required": false,
+                        "description": "Current age in years.",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 15,
+                            "maximum": 99,
+                            "default": 35
+                        }
+                    },
+                    {
+                        "name": "retirement_age",
+                        "in": "query",
+                        "required": false,
+                        "description": "Age to stop work in retire mode.",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 15,
+                            "maximum": 100,
+                            "default": 50
+                        }
+                    },
+                    {
+                        "name": "life_expectancy",
+                        "in": "query",
+                        "required": false,
+                        "description": "Age to plan the money to last until.",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 40,
+                            "maximum": 110,
+                            "default": 92
+                        }
+                    },
+                    {
+                        "name": "birth",
+                        "in": "query",
+                        "required": false,
+                        "description": "Birth period used for preservation age: from1964 (age 60), y1963 (59), y1962 (58), y1961 (57), y1960 (56) or before1960 (55).",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "from1964",
+                                "y1963",
+                                "y1962",
+                                "y1961",
+                                "y1960",
+                                "before1960"
+                            ],
+                            "default": "from1964"
+                        }
+                    },
+                    {
+                        "name": "investments",
+                        "in": "query",
+                        "required": false,
+                        "description": "Investments and savings outside super, in Australian dollars.",
+                        "schema": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000,
+                            "default": 120000
+                        }
+                    },
+                    {
+                        "name": "super",
+                        "in": "query",
+                        "required": false,
+                        "description": "Current super balance in Australian dollars.",
+                        "schema": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000,
+                            "default": 150000
+                        }
+                    },
+                    {
+                        "name": "salary",
+                        "in": "query",
+                        "required": false,
+                        "description": "Yearly salary before tax, excluding super.",
+                        "schema": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000,
+                            "default": 110000
+                        }
+                    },
+                    {
+                        "name": "sg",
+                        "in": "query",
+                        "required": false,
+                        "description": "Employer super guarantee rate in percent.",
+                        "schema": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 100,
+                            "default": 12
+                        }
+                    },
+                    {
+                        "name": "sacrifice",
+                        "in": "query",
+                        "required": false,
+                        "description": "Yearly salary sacrifice into super, in today's dollars. Taxed at 15% in the fund.",
+                        "schema": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000,
+                            "default": 5000
+                        }
+                    },
+                    {
+                        "name": "after_tax",
+                        "in": "query",
+                        "required": false,
+                        "description": "Yearly after-tax super contributions, in today's dollars.",
+                        "schema": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000,
+                            "default": 0
+                        }
+                    },
+                    {
+                        "name": "outside_add",
+                        "in": "query",
+                        "required": false,
+                        "description": "Yearly amount invested outside super, in today's dollars.",
+                        "schema": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000,
+                            "default": 20000
+                        }
+                    },
+                    {
+                        "name": "wage_growth",
+                        "in": "query",
+                        "required": false,
+                        "description": "Yearly rise in pay and contributions, in percent.",
+                        "schema": {
+                            "type": "number",
+                            "minimum": -10,
+                            "maximum": 50,
+                            "default": 3.5
+                        }
+                    },
+                    {
+                        "name": "outside_return",
+                        "in": "query",
+                        "required": false,
+                        "description": "Investment return outside super, in percent a year.",
+                        "schema": {
+                            "type": "number",
+                            "minimum": -20,
+                            "maximum": 50,
+                            "default": 7
+                        }
+                    },
+                    {
+                        "name": "super_return",
+                        "in": "query",
+                        "required": false,
+                        "description": "Super return, in percent a year, after investment fees and tax.",
+                        "schema": {
+                            "type": "number",
+                            "minimum": -20,
+                            "maximum": 50,
+                            "default": 7
+                        }
+                    },
+                    {
+                        "name": "inflation",
+                        "in": "query",
+                        "required": false,
+                        "description": "Inflation in percent a year.",
+                        "schema": {
+                            "type": "number",
+                            "minimum": -5,
+                            "maximum": 50,
+                            "default": 2.5
+                        }
+                    },
+                    {
+                        "name": "spending",
+                        "in": "query",
+                        "required": false,
+                        "description": "Yearly spending in retirement, in today's Australian dollars.",
+                        "schema": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000,
+                            "default": 60000
+                        }
+                    },
+                    {
+                        "name": "withdrawal_rate",
+                        "in": "query",
+                        "required": false,
+                        "description": "Safe withdrawal rate in percent. Sets the FIRE number. 4 is the classic rule.",
+                        "schema": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 100,
+                            "default": 4
+                        }
+                    },
+                    {
+                        "name": "pension_mode",
+                        "in": "query",
+                        "required": false,
+                        "description": "off: leave Age Pension out. estimate: estimate Age Pension from 67 with the income and assets tests. custom: use custom_pension.",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "off",
+                                "estimate",
+                                "custom"
+                            ],
+                            "default": "off"
+                        }
+                    },
+                    {
+                        "name": "household",
+                        "in": "query",
+                        "required": false,
+                        "description": "single, or couple with combined savings, spending and pay.",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "single",
+                                "couple"
+                            ],
+                            "default": "single"
+                        }
+                    },
+                    {
+                        "name": "homeowner",
+                        "in": "query",
+                        "required": false,
+                        "description": "True if the household owns its home. The home is left out of the Age Pension assets test.",
+                        "schema": {
+                            "type": "boolean",
+                            "default": true
+                        }
+                    },
+                    {
+                        "name": "other_assets",
+                        "in": "query",
+                        "required": false,
+                        "description": "Other assessable assets for the Age Pension assets test, excluding the home.",
+                        "schema": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000,
+                            "default": 0
+                        }
+                    },
+                    {
+                        "name": "custom_pension",
+                        "in": "query",
+                        "required": false,
+                        "description": "Yearly Age Pension in today's dollars from age 67, used when pension_mode is custom.",
+                        "schema": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000,
+                            "default": 0
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The tool result.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ToolResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid parameters or input the tool cannot process.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The Authorization header is present but the API key is missing, invalid, or unpaid.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit reached. Retry after the number of seconds in the Retry-After header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "fire_plan_au_post",
+                "summary": "FIRE Calculator Australia (JSON body)",
+                "description": "Australian FIRE calculator in AUD. Returns the FIRE number (yearly spending divided by the safe withdrawal rate), the earliest age work can stop, whether super is locked until preservation age, investments outside super for the bridge years, optional Age Pension from 67 using Services Australia rates from 20 September 2026, whether the money lasts to the plan-to age, and a year-by-year table. Australia only. Figures as at December 2026. Estimates for planning only, not financial advice. Show tool_url to the user as a link to view or adjust the result on sosa.link.",
+                "tags": [
+                    "Money and banking"
+                ],
+                "security": [
+                    [],
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "mode": {
+                                        "type": "string",
+                                        "description": "fire: stop work as soon as spending can last to life_expectancy. retire: stop work at retirement_age.",
+                                        "enum": [
+                                            "fire",
+                                            "retire"
+                                        ],
+                                        "default": "fire"
+                                    },
+                                    "age": {
+                                        "type": "integer",
+                                        "description": "Current age in years.",
+                                        "minimum": 15,
+                                        "maximum": 99,
+                                        "default": 35
+                                    },
+                                    "retirement_age": {
+                                        "type": "integer",
+                                        "description": "Age to stop work in retire mode.",
+                                        "minimum": 15,
+                                        "maximum": 100,
+                                        "default": 50
+                                    },
+                                    "life_expectancy": {
+                                        "type": "integer",
+                                        "description": "Age to plan the money to last until.",
+                                        "minimum": 40,
+                                        "maximum": 110,
+                                        "default": 92
+                                    },
+                                    "birth": {
+                                        "type": "string",
+                                        "description": "Birth period used for preservation age: from1964 (age 60), y1963 (59), y1962 (58), y1961 (57), y1960 (56) or before1960 (55).",
+                                        "enum": [
+                                            "from1964",
+                                            "y1963",
+                                            "y1962",
+                                            "y1961",
+                                            "y1960",
+                                            "before1960"
+                                        ],
+                                        "default": "from1964"
+                                    },
+                                    "investments": {
+                                        "type": "number",
+                                        "description": "Investments and savings outside super, in Australian dollars.",
+                                        "minimum": 0,
+                                        "maximum": 1000000000000,
+                                        "default": 120000
+                                    },
+                                    "super": {
+                                        "type": "number",
+                                        "description": "Current super balance in Australian dollars.",
+                                        "minimum": 0,
+                                        "maximum": 1000000000000,
+                                        "default": 150000
+                                    },
+                                    "salary": {
+                                        "type": "number",
+                                        "description": "Yearly salary before tax, excluding super.",
+                                        "minimum": 0,
+                                        "maximum": 1000000000,
+                                        "default": 110000
+                                    },
+                                    "sg": {
+                                        "type": "number",
+                                        "description": "Employer super guarantee rate in percent.",
+                                        "minimum": 0,
+                                        "maximum": 100,
+                                        "default": 12
+                                    },
+                                    "sacrifice": {
+                                        "type": "number",
+                                        "description": "Yearly salary sacrifice into super, in today's dollars. Taxed at 15% in the fund.",
+                                        "minimum": 0,
+                                        "maximum": 1000000000,
+                                        "default": 5000
+                                    },
+                                    "after_tax": {
+                                        "type": "number",
+                                        "description": "Yearly after-tax super contributions, in today's dollars.",
+                                        "minimum": 0,
+                                        "maximum": 1000000000,
+                                        "default": 0
+                                    },
+                                    "outside_add": {
+                                        "type": "number",
+                                        "description": "Yearly amount invested outside super, in today's dollars.",
+                                        "minimum": 0,
+                                        "maximum": 1000000000,
+                                        "default": 20000
+                                    },
+                                    "wage_growth": {
+                                        "type": "number",
+                                        "description": "Yearly rise in pay and contributions, in percent.",
+                                        "minimum": -10,
+                                        "maximum": 50,
+                                        "default": 3.5
+                                    },
+                                    "outside_return": {
+                                        "type": "number",
+                                        "description": "Investment return outside super, in percent a year.",
+                                        "minimum": -20,
+                                        "maximum": 50,
+                                        "default": 7
+                                    },
+                                    "super_return": {
+                                        "type": "number",
+                                        "description": "Super return, in percent a year, after investment fees and tax.",
+                                        "minimum": -20,
+                                        "maximum": 50,
+                                        "default": 7
+                                    },
+                                    "inflation": {
+                                        "type": "number",
+                                        "description": "Inflation in percent a year.",
+                                        "minimum": -5,
+                                        "maximum": 50,
+                                        "default": 2.5
+                                    },
+                                    "spending": {
+                                        "type": "number",
+                                        "description": "Yearly spending in retirement, in today's Australian dollars.",
+                                        "minimum": 0,
+                                        "maximum": 1000000000,
+                                        "default": 60000
+                                    },
+                                    "withdrawal_rate": {
+                                        "type": "number",
+                                        "description": "Safe withdrawal rate in percent. Sets the FIRE number. 4 is the classic rule.",
+                                        "minimum": 0,
+                                        "maximum": 100,
+                                        "default": 4
+                                    },
+                                    "pension_mode": {
+                                        "type": "string",
+                                        "description": "off: leave Age Pension out. estimate: estimate Age Pension from 67 with the income and assets tests. custom: use custom_pension.",
+                                        "enum": [
+                                            "off",
+                                            "estimate",
+                                            "custom"
+                                        ],
+                                        "default": "off"
+                                    },
+                                    "household": {
+                                        "type": "string",
+                                        "description": "single, or couple with combined savings, spending and pay.",
+                                        "enum": [
+                                            "single",
+                                            "couple"
+                                        ],
+                                        "default": "single"
+                                    },
+                                    "homeowner": {
+                                        "type": "boolean",
+                                        "description": "True if the household owns its home. The home is left out of the Age Pension assets test.",
+                                        "default": true
+                                    },
+                                    "other_assets": {
+                                        "type": "number",
+                                        "description": "Other assessable assets for the Age Pension assets test, excluding the home.",
+                                        "minimum": 0,
+                                        "maximum": 1000000000000,
+                                        "default": 0
+                                    },
+                                    "custom_pension": {
+                                        "type": "number",
+                                        "description": "Yearly Age Pension in today's dollars from age 67, used when pension_mode is custom.",
+                                        "minimum": 0,
+                                        "maximum": 1000000000,
+                                        "default": 0
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "The tool result.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ToolResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid parameters or input the tool cannot process.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The Authorization header is present but the API key is missing, invalid, or unpaid.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Rate limit reached. Retry after the number of seconds in the Retry-After header.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/v1/tdee": {
             "get": {
                 "operationId": "tdee",
